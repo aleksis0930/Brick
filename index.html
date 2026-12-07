@@ -2910,14 +2910,14 @@
       document.getElementById('quizNextBtn').classList.add('hidden');
 
       const optionsContainer = document.getElementById('quizOptions');
-      optionsContainer.innerHTML = q.options.map(opt => `
-        <button onclick="selectQuizOption('${opt.id}')"
-          class="quiz-opt-btn text-left p-3.5 rounded-lg bg-[#0b0c0e] hover:bg-stone-800/90 border border-stone-700 transition font-typewriter text-xs sm:text-sm text-stone-200">
-          <div class="font-bold text-amber-400">${escapeHtml(opt.word)}</div>
-          <div class="text-xs text-stone-400 mt-0.5 font-sans">${escapeHtml(opt.translation)}</div>
-        </button>
-      `).join('');
-    }
+        optionsContainer.innerHTML = q.options.map(opt => `
+          <button onclick="selectQuizOption('${opt.id}')"
+            class="quiz-opt-btn text-left p-3.5 rounded-lg bg-[#0b0c0e] hover:bg-stone-800/90 border border-stone-700 transition font-typewriter text-xs sm:text-sm text-stone-200">
+            <div class="font-bold text-amber-400">${escapeHtml(opt.word)}</div>
+            <!-- Строка с opt.translation удалена -->
+          </button>
+        `).join('');
+        }
 
     function selectQuizOption(chosenId) {
       if (quizAnswered) return;
