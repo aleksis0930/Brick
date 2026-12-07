@@ -4137,9 +4137,6 @@ async function aiFillClue() {
 
 // Critical: expose for inline onclick="aiFillClue()"
 window.aiFillClue = aiFillClue;// ============================================================
-// AI FILL — GEMINI VIA SUPABASE EDGE FUNCTION
-// ============================================================
-let aiFillInProgress = false;
 
 function setAiModalBtnState(state, label) {
   const btn = document.getElementById('aiFillModalBtn');
