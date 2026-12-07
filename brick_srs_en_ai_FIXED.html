@@ -1,0 +1,4146 @@
+TML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BRICK DOSSIER — Screenplay Lexicon (Brick, 2005)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-noir: #0b0c0e;
+      --surface-dossier: #14161a;
+      --surface-card: #1b1e24;
+      --surface-inset: #0b0c0e;
+      --border-subtle: rgba(232, 226, 213, 0.12);
+      --amber-neon: #e5a93c;
+      --crimson-blood: #b83333;
+      --cyan-tunnel: #4a8b9c;
+      --paper-cream: #e8e2d5;
+      --muted-ash: #8b929e;
+      --script-paper: #121418;
+      --script-text: #dfd9cc;
+      color-scheme: dark;
+    }
+
+    body.theme-light {
+      --bg-noir: #f3efe6;
+      --surface-dossier: #fcfaf5;
+      --surface-card: #ffffff;
+      --surface-inset: #ece5d8;
+      --border-subtle: rgba(28, 25, 23, 0.16);
+      --amber-neon: #b45309;
+      --crimson-blood: #b91c1c;
+      --cyan-tunnel: #0e7490;
+      --paper-cream: #1c1917;
+      --muted-ash: #57534e;
+      --script-paper: #fffdf8;
+      --script-text: #292524;
+      color-scheme: light;
+    }
+
+    body {
+      background-color: var(--bg-noir);
+      color: var(--paper-cream);
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(229, 169, 60, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(74, 139, 156, 0.06) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.theme-light {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(180, 83, 9, 0.05) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px);
+    }
+
+    select {
+      background-color: var(--surface-card);
+      color: var(--paper-cream);
+      border-color: var(--border-subtle);
+    }
+
+    select option {
+      background-color: #14161a;
+      color: #e8e2d5;
+    }
+
+    body.theme-light select {
+      background-color: var(--surface-card);
+      color: var(--paper-cream);
+      border-color: rgba(28, 25, 23, 0.2);
+    }
+
+    body.theme-light select option {
+      background-color: #ffffff;
+      color: #1c1917;
+    }
+
+    body.theme-light header {
+      background-color: rgba(243, 239, 230, 0.96);
+      border-color: rgba(28, 25, 23, 0.14);
+    }
+
+    body.theme-light .text-stone-100,
+    body.theme-light .text-stone-200 {
+      color: #1c1917;
+    }
+
+    body.theme-light .text-stone-300 {
+      color: #3f3a36;
+    }
+
+    body.theme-light .text-stone-400 {
+      color: #57534e;
+    }
+
+    body.theme-light .text-stone-500 {
+      color: #6b655f;
+    }
+
+    body.theme-light .bg-\[\#14161a\],
+    body.theme-light .bg-\[\#14161a\]\/60,
+    body.theme-light .bg-\[\#161920\],
+    body.theme-light .bg-\[\#171a20\],
+    body.theme-light .bg-\[\#1b1e24\] {
+      background-color: #fcfaf5;
+      border-color: rgba(28, 25, 23, 0.15);
+    }
+
+    body.theme-light .bg-\[\#0b0c0e\],
+    body.theme-light .bg-\[\#0b0c0e\]\/90,
+    body.theme-light .bg-stone-900,
+    body.theme-light .bg-stone-900\/90,
+    body.theme-light .bg-stone-800,
+    body.theme-light .bg-stone-800\/80,
+    body.theme-light .bg-stone-800\/90 {
+      background-color: #ece5d8;
+      border-color: rgba(28, 25, 23, 0.16);
+    }
+
+    body.theme-light .border-stone-800,
+    body.theme-light .border-stone-800\/90,
+    body.theme-light .border-stone-800\/80,
+    body.theme-light .border-stone-800\/70,
+    body.theme-light .border-stone-700,
+    body.theme-light .border-stone-700\/80,
+    body.theme-light .border-stone-700\/40 {
+      border-color: rgba(28, 25, 23, 0.16);
+    }
+
+    body.theme-light .text-amber-400,
+    body.theme-light .text-amber-300 {
+      color: #b45309;
+    }
+
+    body.theme-light .text-cyan-400,
+    body.theme-light .text-cyan-300 {
+      color: #0e7490;
+    }
+
+    body.theme-light .text-emerald-400,
+    body.theme-light .text-emerald-300 {
+      color: #15803d;
+    }
+
+    body.theme-light .text-rose-400,
+    body.theme-light .text-rose-300,
+    body.theme-light .text-rose-200 {
+      color: #b91c1c;
+    }
+
+    body.theme-light .text-orange-200 {
+      color: #c2410c;
+    }
+
+    body.theme-light .text-purple-300,
+    body.theme-light .text-violet-300 {
+      color: #6d28d9;
+    }
+
+    body.theme-light .bg-emerald-950\/30,
+    body.theme-light .bg-emerald-950\/40,
+    body.theme-light .bg-emerald-950\/50 {
+      background-color: rgba(21, 128, 61, 0.12);
+    }
+
+    body.theme-light .bg-rose-950\/30,
+    body.theme-light .bg-rose-950\/40,
+    body.theme-light .bg-rose-950\/50,
+    body.theme-light .bg-rose-950\/60 {
+      background-color: rgba(185, 28, 28, 0.12);
+    }
+
+    body.theme-light .bg-orange-950\/50 {
+      background-color: rgba(194, 65, 12, 0.12);
+    }
+
+    body.theme-light .bg-cyan-950\/40,
+    body.theme-light .bg-cyan-900\/40 {
+      background-color: rgba(14, 116, 144, 0.12);
+    }
+
+    .font-serif-noir {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-typewriter {
+      font-family: 'Courier Prime', monospace;
+    }
+
+    .stamp-badge {
+      border: 2px solid var(--crimson-blood);
+      color: var(--crimson-blood);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transform: rotate(-2deg);
+      box-shadow: 0 0 12px rgba(184, 51, 51, 0.18);
+    }
+
+    .stamp-learned {
+      border: 1.5px solid #4ade80;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.08);
+    }
+
+    body.theme-light .stamp-learned {
+      border-color: #15803d;
+      color: #15803d;
+      background: rgba(21, 128, 61, 0.1);
+    }
+
+    .dossier-card {
+      background: linear-gradient(145deg, #171a20 0%, #111317 100%);
+      border: 1px solid rgba(232, 226, 213, 0.1);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.theme-light .dossier-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f4eb 100%);
+      border: 1px solid rgba(28, 25, 23, 0.14);
+      box-shadow: 0 8px 20px -5px rgba(28, 25, 23, 0.08);
+    }
+
+    .dossier-card:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+      box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(229, 169, 60, 0.08);
+      transform: translateY(-2px);
+    }
+
+    body.theme-light .dossier-card:hover {
+      border-color: rgba(180, 83, 9, 0.45);
+      box-shadow: 0 12px 24px -5px rgba(28, 25, 23, 0.12);
+    }
+
+    .script-sheet {
+      background-color: var(--script-paper);
+      color: var(--script-text);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    #scriptContentArea {
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .sp-slug {
+      margin-top: 1.35rem;
+      margin-bottom: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber-neon);
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sp-action {
+      margin: 0.35rem 0;
+      padding-right: 1rem;
+      opacity: 0.95;
+    }
+
+    .sp-character {
+      margin-top: 0.9rem;
+      margin-bottom: 0.1rem;
+      margin-left: 18%;
+      margin-right: auto;
+      max-width: 16rem;
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      color: #67e8f9;
+    }
+
+    body.theme-light .sp-character {
+      color: #0e7490;
+    }
+
+    .sp-dialogue {
+      margin: 0 0 0.15rem 12%;
+      max-width: 24rem;
+      padding: 0;
+      text-align: left;
+    }
+
+    .sp-paren {
+      margin: 0 0 0.1rem 16%;
+      max-width: 16rem;
+      text-align: left;
+      font-style: italic;
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .sp-transition {
+      margin-top: 1.1rem;
+      margin-bottom: 0.5rem;
+      text-align: right;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.7;
+      font-size: 0.8rem;
+    }
+
+    .sp-insert {
+      margin: 0.7rem 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber-neon);
+      opacity: 0.9;
+    }
+
+    .vocab-highlight {
+      background-color: rgba(229, 169, 60, 0.2);
+      border-bottom: 1.5px dashed #e5a93c;
+      color: #fcd34d;
+      padding: 0 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .vocab-highlight:hover {
+      background-color: rgba(229, 169, 60, 0.36);
+    }
+
+    .vocab-highlight.is-custom-hl {
+      background-color: rgba(168, 85, 247, 0.22);
+      border-bottom-color: #c084fc;
+      color: #e9d5ff;
+    }
+
+    body.theme-light .vocab-highlight {
+      background-color: rgba(217, 119, 6, 0.16);
+      border-bottom-color: #b45309;
+      color: #92400e;
+    }
+
+    body.theme-light .vocab-highlight.is-custom-hl {
+      background-color: rgba(147, 51, 234, 0.14);
+      border-bottom-color: #7e22ce;
+      color: #6b21a8;
+    }
+
+    .script-search-match {
+      background-color: rgba(56, 189, 248, 0.35);
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-noir);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b303a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--amber-neon);
+    }
+    body.theme-light ::-webkit-scrollbar-thumb {
+      background: #c4bdb0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Navigation Bar / Case Header -->
+  <header class="sticky top-0 z-30 border-b border-stone-800/90 bg-[#0b0c0e]/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-amber-500/10 border border-amber-500/40 flex items-center justify-center text-amber-400 font-typewriter font-bold text-lg shadow-inner">
+              BRK
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-serif-noir text-xl sm:text-2xl font-extrabold tracking-wide text-stone-100">
+                  THE BRICK DOSSIER
+                </h1>
+                <span class="hidden sm:inline-block stamp-badge font-typewriter text-[10px] font-bold px-1.5 py-0.5 rounded-sm">
+                  CASE #2005
+                </span>
+              </div>
+              <p class="font-typewriter text-xs text-stone-400">
+                Shooting Script Lexicon • Brick (2005)
+              </p>
+            </div>
+          </div>
+
+          <div class="md:hidden text-right font-typewriter">
+            <span class="text-xs text-amber-400 font-bold" id="mobileProgressText">0/30</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-3 bg-stone-900/90 border border-stone-800 px-3.5 py-2 rounded-lg">
+            <div class="text-xs font-typewriter text-stone-400 whitespace-nowrap">
+              Clues Solved:
+            </div>
+            <div class="w-24 sm:w-32 h-2 bg-stone-800 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div id="progressCount" class="font-typewriter text-xs font-bold text-amber-400 whitespace-nowrap">
+              0 / 30
+            </div>
+          </div>
+
+          <div id="streakBadge" class="flex items-center gap-1.5 bg-stone-900/90 border border-amber-500/40 px-3 py-2 rounded-lg opacity-40 transition-opacity" title="Consecutive days on the case. Any study activity keeps your streak alive.">
+            <span>🕵️</span>
+            <span class="font-typewriter text-xs font-bold text-amber-400 whitespace-nowrap">DAY&nbsp;<span id="streakCount">0</span></span>
+          </div>
+
+          <button onclick="openSbModal()" title="Supabase Cloud Sync"
+            class="px-3 py-2 rounded-lg bg-stone-900/90 border border-stone-800 hover:border-cyan-500/50 font-typewriter text-xs text-stone-300 transition flex items-center gap-1.5">
+            <span>☁️</span>
+            <span class="hidden sm:inline">Supabase</span>
+          </button>
+
+          <button onclick="toggleTheme()" id="themeToggleBtn" title="Switch color theme"
+            class="px-3 py-2 rounded-lg bg-stone-900/90 border border-stone-800 hover:border-amber-500/50 font-typewriter text-xs text-stone-300 transition flex items-center gap-1.5">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel" class="hidden sm:inline">Light Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mt-3 pt-2 border-t border-stone-800/70 flex flex-wrap gap-1.5 sm:gap-2" aria-label="Investigation Modes">
+        <button onclick="switchTab('script')" id="tab-script"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Script</span>
+        </button>
+
+        <button onclick="switchTab('dictionary')" id="tab-dictionary"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all bg-amber-500 text-stone-950 shadow-md">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Dossier</span>
+        </button>
+
+        <button onclick="switchTab('flashcards')" id="tab-flashcards"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>Clues</span>
+          <span id="srsDueBadge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold min-w-[18px] text-center">0</span>
+        </button>
+
+        <button onclick="switchTab('quiz')" id="tab-quiz"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Interrogation</span>
+        </button>
+
+        <button onclick="switchTab('custom')" id="tab-custom"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>Field Notes</span>
+        </button>
+
+        <button onclick="switchTab('learn')" id="tab-learn"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span>Investigation</span>
+        </button>
+
+        <button onclick="switchTab('characters')" id="tab-characters"
+          class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-md font-typewriter text-xs sm:text-sm font-bold transition-all text-stone-300 hover:bg-stone-800/80 hover:text-amber-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span>Suspects</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- MODE 0: SCRIPT READER -->
+    <section id="view-script" class="hidden animate-fade-in">
+      <div class="bg-[#14161a] border border-stone-800 rounded-xl p-4 mb-5 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-serif-noir text-lg sm:text-xl font-bold text-stone-100">
+                Shooting Script: BRICK (2005)
+              </h2>
+              <span class="font-typewriter text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Rian Johnson
+              </span>
+            </div>
+            <p class="font-typewriter text-xs text-stone-400 mt-1">
+              Click any unfamiliar word or highlight a full phrase to file it into your dossier along with its line and context.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 bg-[#0b0c0e] border border-stone-700/80 rounded-lg px-2 py-1">
+              <button onclick="changeScriptPage(-1)" id="prevPageBtn" title="Previous page"
+                class="px-2 py-1 rounded hover:bg-stone-800 font-typewriter text-xs text-stone-300 disabled:opacity-30">
+                ←
+              </button>
+              <select id="scriptPageSelect" onchange="goToScriptPage(Number(this.value))"
+                class="bg-transparent font-typewriter text-xs text-amber-400 font-bold focus:outline-none cursor-pointer px-1">
+              </select>
+              <button onclick="changeScriptPage(1)" id="nextPageBtn" title="Next page"
+                class="px-2 py-1 rounded hover:bg-stone-800 font-typewriter text-xs text-stone-300 disabled:opacity-30">
+                →
+              </button>
+            </div>
+
+            <div class="relative flex-1 sm:flex-initial">
+              <input type="text" id="scriptSearchInput" oninput="handleScriptSearch()"
+                placeholder="Search screenplay..."
+                class="w-full sm:w-56 bg-[#0b0c0e] border border-stone-700/80 focus:border-amber-500 rounded-lg px-3 py-1.5 text-xs font-typewriter text-stone-200 placeholder-stone-500 focus:outline-none" />
+              <div id="scriptSearchResults" class="hidden absolute right-0 mt-1.5 w-80 max-h-72 overflow-y-auto bg-[#14161a] border border-stone-700 rounded-xl shadow-2xl z-30 p-2 space-y-1">
+              </div>
+            </div>
+
+            <label class="flex items-center gap-1.5 text-xs font-typewriter text-stone-300 bg-[#0b0c0e] border border-stone-700/80 px-3 py-1.5 rounded-lg cursor-pointer select-none">
+              <input type="checkbox" id="highlightVocabToggle" checked onchange="renderScriptPage()" class="accent-amber-500" />
+              <span>Highlight Terms</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="script-sheet rounded-xl p-5 sm:p-10 relative">
+          <div class="flex items-center justify-between border-b border-stone-700/40 pb-3 mb-4 font-typewriter text-xs text-stone-400">
+            <span id="scriptSceneHeader">ACT I • SAN CLEMENTE</span>
+            <span id="scriptPageIndicator" class="font-bold text-amber-400">PAGE 1 / 110</span>
+          </div>
+
+          <div id="scriptContentArea" class="select-text"></div>
+
+          <div class="flex items-center justify-between border-t border-stone-700/40 pt-4 mt-8 font-typewriter text-xs">
+            <button onclick="changeScriptPage(-1)"
+              class="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 transition">
+              ← Previous Page
+            </button>
+            <span id="scriptBottomPage" class="text-stone-400">Page 1</span>
+            <button onclick="changeScriptPage(1)"
+              class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold transition">
+              Next Page →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 1: DOSSIER / DICTIONARY -->
+    <section id="view-dictionary" class="animate-fade-in">
+      <div class="bg-[#14161a] border border-stone-800 rounded-xl p-4 mb-6 shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div class="md:col-span-5 relative">
+            <svg class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" id="searchInput" oninput="renderDictionary()"
+              placeholder="Search term, translation, or suspect (Brendan, Pin...)"
+              class="w-full bg-[#0b0c0e] border border-stone-700/80 focus:border-amber-500 rounded-lg pl-10 pr-4 py-2 text-sm text-stone-200 placeholder-stone-500 focus:outline-none transition-colors" />
+          </div>
+
+          <div class="md:col-span-5 flex flex-wrap gap-1.5 items-center" id="categoryFilterBar">
+            <button onclick="setCategoryFilter('all')" data-cat="all"
+              class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
+              All (30)
+            </button>
+            <button onclick="setCategoryFilter('noir')" data-cat="noir"
+              class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs text-stone-400 bg-stone-900 border border-stone-800 hover:border-stone-600 transition">
+              Criminal Slang
+            </button>
+            <button onclick="setCategoryFilter('idioms')" data-cat="idioms"
+              class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs text-stone-400 bg-stone-900 border border-stone-800 hover:border-stone-600 transition">
+              Character Idioms
+            </button>
+            <button onclick="setCategoryFilter('stage')" data-cat="stage"
+              class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs text-stone-400 bg-stone-900 border border-stone-800 hover:border-stone-600 transition">
+              Stage & Atmosphere
+            </button>
+            <button onclick="setCategoryFilter('custom_only')" data-cat="custom_only"
+              class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs text-purple-300 bg-stone-900 border border-stone-800 hover:border-purple-500/50 transition">
+              My Script Clippings
+            </button>
+            <span id="customCategoryButtons"></span>
+            <button onclick="promptAddCategory()" title="Add custom category"
+              class="px-2.5 py-1.5 rounded-md font-typewriter text-xs text-amber-400 bg-stone-900 border border-dashed border-amber-500/40 hover:bg-amber-500/10 transition">
+              + Category
+            </button>
+          </div>
+
+          <div class="md:col-span-2 flex justify-end">
+            <select id="statusFilter" onchange="renderDictionary()"
+              class="w-full md:w-auto bg-[#0b0c0e] border border-stone-700/80 rounded-lg px-3 py-2 text-xs font-typewriter text-stone-300 focus:border-amber-500 focus:outline-none">
+              <option value="all">Status: All</option>
+              <option value="unlearned">Unsolved</option>
+              <option value="learned">Solved ✓</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="dictionaryGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+      <div id="emptyDictionaryMsg" class="hidden text-center py-16 bg-[#14161a]/60 border border-dashed border-stone-800 rounded-xl">
+        <p class="font-typewriter text-stone-400 text-base mb-2">No evidence in the archive matches this query.</p>
+        <button onclick="resetFilters()" class="px-4 py-2 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded font-typewriter text-xs hover:bg-amber-500/30">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- MODE 2: CLUES (FLASHCARDS + SRS) -->
+    <section id="view-flashcards" class="hidden animate-fade-in max-w-2xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-serif-noir text-xl font-bold text-stone-100">Evidence Clues</h2>
+          <p class="font-typewriter text-xs text-stone-400">Click a clue card to flip · Spaced Repetition System (SRS)</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="flashcardCategory" onchange="initFlashcards()"
+            class="bg-[#14161a] border border-stone-700 rounded-lg px-3 py-1.5 text-xs font-typewriter text-stone-200 focus:border-amber-500 focus:outline-none">
+            <option value="due">Due Today (SRS)</option>
+            <option value="new">New Clues</option>
+            <option value="hard">Hard Clues</option>
+            <option value="all">All Clues</option>
+            <option value="unlearned">Unsolved Only</option>
+            <option value="custom_only">My Script Clippings</option>
+            <option value="noir">Criminal Slang</option>
+            <option value="idioms">Character Idioms</option>
+            <option value="stage">Stage & Atmosphere</option>
+          </select>
+
+          <label class="flex items-center gap-1.5 text-xs font-typewriter text-stone-300 bg-[#14161a] border border-stone-700 px-3 py-1.5 rounded-lg cursor-pointer select-none">
+            <input type="checkbox" id="clozeModeToggle" onchange="renderCurrentFlashcard()" class="accent-amber-500" checked />
+            <span>Redact in Quote</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 mb-3">
+        <div class="bg-[#14161a] border border-stone-800 rounded-lg px-2 py-1.5 text-center">
+          <div id="fcStatDue" class="font-typewriter text-sm font-bold text-amber-400">0</div>
+          <div class="font-typewriter text-[9px] text-stone-500 uppercase">Due</div>
+        </div>
+        <div class="bg-[#14161a] border border-stone-800 rounded-lg px-2 py-1.5 text-center">
+          <div id="fcStatNew" class="font-typewriter text-sm font-bold text-cyan-400">0</div>
+          <div class="font-typewriter text-[9px] text-stone-500 uppercase">New</div>
+        </div>
+        <div class="bg-[#14161a] border border-stone-800 rounded-lg px-2 py-1.5 text-center">
+          <div id="fcStatHard" class="font-typewriter text-sm font-bold text-rose-400">0</div>
+          <div class="font-typewriter text-[9px] text-stone-500 uppercase">Hard</div>
+        </div>
+        <div class="bg-[#14161a] border border-stone-800 rounded-lg px-2 py-1.5 text-center">
+          <div id="fcStatMastered" class="font-typewriter text-sm font-bold text-emerald-400">0</div>
+          <div class="font-typewriter text-[9px] text-stone-500 uppercase">Mastered</div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-typewriter text-stone-400 mb-2 px-1">
+        <span id="fcCounter">Clue 1 of 30</span>
+        <div class="flex items-center gap-3">
+          <button onclick="speakCurrentFlashcard()" class="text-cyan-400 hover:text-cyan-300 flex items-center gap-1" title="Pronounce term">
+            <span>🔊 Listen</span>
+          </button>
+          <button onclick="shuffleFlashcards()" class="text-amber-400 hover:text-amber-300 flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="perspective-1000 my-3">
+        <div id="flashcardInner" class="flashcard-inner" onclick="flipFlashcard()">
+          <div class="flashcard-face dossier-card p-6 sm:p-8 border-2 border-stone-700/80">
+            <div class="flex items-center justify-between">
+              <span id="fcCatBadge" class="font-typewriter text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                Criminal Slang
+              </span>
+            </div>
+
+            <div class="text-center my-auto py-4">
+              <div id="fcWord" class="font-serif-noir text-3xl sm:text-4xl font-extrabold text-amber-400 tracking-wide mb-2">
+                bull / bulls
+              </div>
+              <div id="fcPhonetic" class="font-typewriter text-sm text-stone-400 mb-6">
+                /bʊl/ • n. (slang)
+              </div>
+
+              <div class="bg-[#0b0c0e]/90 border-l-2 border-amber-500 p-4 rounded-r-lg text-left">
+                <div class="flex items-center justify-between mb-1">
+                  <span id="fcSpeaker" class="font-typewriter text-[11px] uppercase text-stone-400 font-bold">BRENDAN</span>
+                </div>
+                <p id="fcQuote" class="font-typewriter text-sm sm:text-base text-stone-200 italic leading-relaxed">
+                  "No, bulls would gum it."
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center font-typewriter text-xs text-stone-500">
+              [ Click card to reveal Russian translation & case notes ]
+            </div>
+          </div>
+
+          <div class="flashcard-face flashcard-back dossier-card p-6 sm:p-8 border-2 border-amber-500/50 bg-[#161920]">
+            <div class="flex items-center justify-between border-b border-stone-800 pb-3">
+              <div>
+                <span id="fcBackWord" class="font-serif-noir text-xl font-bold text-amber-400">bull / bulls</span>
+                <span id="fcBackPhonetic" class="font-typewriter text-xs text-stone-400 ml-2">/bʊl/</span>
+              </div>
+              <span id="fcBackStatus" class="font-typewriter text-xs px-2 py-0.5 rounded bg-stone-800 text-stone-400">
+                In Progress
+              </span>
+            </div>
+
+            <div class="my-auto py-3 space-y-4">
+              <div>
+                <div class="font-typewriter text-[11px] uppercase text-stone-500 mb-1">Russian Translation:</div>
+                <div id="fcTranslation" class="text-xl sm:text-2xl font-bold text-stone-100">
+                  полицейские, легавые, копы
+                </div>
+              </div>
+
+              <div class="bg-[#0b0c0e] p-3.5 rounded-lg border border-stone-800">
+                <div class="font-typewriter text-[11px] uppercase text-amber-500/80 mb-1">Full Screenplay Line:</div>
+                <p id="fcQuoteFull" class="font-typewriter text-xs sm:text-sm text-stone-200 italic">
+                  "No, bulls would gum it."
+                </p>
+              </div>
+
+              <div>
+                <div class="font-typewriter text-[11px] uppercase text-cyan-400/90 mb-1">Case Notes & Context:</div>
+                <p id="fcContext" class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                  Classic 1920s–40s American underworld slang for police officers...
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-stone-800/70 text-center" onclick="event.stopPropagation()">
+              <div class="font-typewriter text-[10px] text-stone-500">Rate recall below to schedule next review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-3 p-3 rounded-xl bg-[#14161a] border border-stone-800">
+        <div class="font-typewriter text-[10px] text-stone-500 text-center mb-2">How well did you recall this clue? (Spaced Repetition)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button onclick="rateCurrentClue(1)"
+            class="py-2 px-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 font-typewriter text-[10px] font-bold text-rose-200 transition">
+            Again<br><span class="opacity-70 font-normal">10 min</span>
+          </button>
+          <button onclick="rateCurrentClue(2)"
+            class="py-2 px-1 rounded-lg bg-orange-950/50 hover:bg-orange-900/60 border border-orange-500/40 font-typewriter text-[10px] font-bold text-orange-200 transition">
+            Hard<br><span class="opacity-70 font-normal">1 day</span>
+          </button>
+          <button onclick="rateCurrentClue(3)"
+            class="py-2 px-1 rounded-lg bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/40 font-typewriter text-[10px] font-bold text-emerald-200 transition">
+            Good<br><span class="opacity-70 font-normal">3 days</span>
+          </button>
+          <button onclick="rateCurrentClue(4)"
+            class="py-2 px-1 rounded-lg bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-500/40 font-typewriter text-[10px] font-bold text-cyan-200 transition">
+            Easy<br><span class="opacity-70 font-normal">7+ days</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-5">
+        <button onclick="prevFlashcard()"
+          class="py-3 px-4 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-xs sm:text-sm text-stone-300 transition">
+          ← Previous
+        </button>
+        <button onclick="nextFlashcard()"
+          class="py-3 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 font-typewriter text-xs sm:text-sm font-bold text-stone-950 transition">
+          Skip Without Rating →
+        </button>
+      </div>
+    </section>
+
+    <!-- MODE 3: INTERROGATION (CONTEXT QUIZ) -->
+    <section id="view-quiz" class="hidden animate-fade-in max-w-2xl mx-auto">
+      <div id="quizSetup" class="dossier-card rounded-xl p-6 sm:p-8 border border-stone-800 mb-4">
+        <div class="flex items-center justify-between border-b border-stone-800 pb-4 mb-5">
+          <div>
+            <span class="stamp-badge font-typewriter text-[10px] font-bold px-2 py-0.5 inline-block mb-1">
+              INTERROGATION IN TRUEMAN'S OFFICE
+            </span>
+            <h2 class="font-serif-noir text-xl sm:text-2xl font-bold text-stone-100">Context Interrogation</h2>
+            <p class="font-typewriter text-xs text-stone-400 mt-1">
+              Supply the missing term or idiom inside an actual screenplay line. Pulls from both the Dossier and your Field Notes.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="font-typewriter text-xs text-stone-400 mb-2 uppercase">Evidence Pool</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" data-quiz-pool="all" onclick="setQuizPool('all')"
+                class="quiz-pool-btn py-2.5 px-3 rounded-lg border font-typewriter text-xs font-bold transition bg-amber-500/20 text-amber-300 border-amber-500/40">
+                All Terms & Phrases
+              </button>
+              <button type="button" data-quiz-pool="custom" onclick="setQuizPool('custom')"
+                class="quiz-pool-btn py-2.5 px-3 rounded-lg border font-typewriter text-xs transition bg-stone-900 text-stone-300 border-stone-700 hover:border-purple-500/50">
+                My Script Clippings Only
+              </button>
+              <button type="button" data-quiz-pool="unlearned" onclick="setQuizPool('unlearned')"
+                class="quiz-pool-btn py-2.5 px-3 rounded-lg border font-typewriter text-xs transition bg-stone-900 text-stone-300 border-stone-700 hover:border-amber-500/40">
+                Unsolved Clues Only
+              </button>
+              <button type="button" data-quiz-pool="learned" onclick="setQuizPool('learned')"
+                class="quiz-pool-btn py-2.5 px-3 rounded-lg border font-typewriter text-xs transition bg-stone-900 text-stone-300 border-stone-700 hover:border-emerald-500/40">
+                Solved Clues Only
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-typewriter text-xs text-stone-400 mb-1">Number of Questions</label>
+              <select id="quizCountSelect"
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm font-typewriter text-stone-200 focus:border-amber-500 focus:outline-none">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+                <option value="all">All Available</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <div class="w-full bg-[#0b0c0e] border border-stone-800 rounded-lg px-3 py-2 font-typewriter text-xs text-stone-400">
+                Pool size: <span id="quizPoolCount" class="text-amber-400 font-bold">0</span> entries
+              </div>
+            </div>
+          </div>
+
+          <button onclick="startQuiz()"
+            class="w-full py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition shadow-md">
+            Begin Interrogation
+          </button>
+        </div>
+      </div>
+
+      <div class="dossier-card rounded-xl p-6 sm:p-8 border border-stone-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-stone-800">
+          <div>
+            <h2 class="font-serif-noir text-xl sm:text-2xl font-bold text-stone-100">Line Verification</h2>
+          </div>
+          <div class="text-right font-typewriter">
+            <div class="text-xs text-stone-400">Score: <span id="quizScore" class="text-amber-400 font-bold text-base">0</span></div>
+            <div class="text-xs text-stone-500" id="quizQuestionNum">Question 1 of 10</div>
+          </div>
+        </div>
+
+        <div id="quizBody">
+          <div class="mb-2 flex items-center justify-between">
+            <span id="quizModeBadge" class="font-typewriter text-xs text-cyan-400">
+              Fill in the missing term or phrase from the dialogue:
+            </span>
+            <span id="quizCharacter" class="font-typewriter text-xs uppercase bg-stone-800 px-2.5 py-0.5 rounded text-stone-300">
+              BRENDAN
+            </span>
+          </div>
+
+          <div class="bg-[#0b0c0e] border-l-4 border-amber-500 p-4 sm:p-5 rounded-r-lg mb-3">
+            <p id="quizPromptQuote" class="font-typewriter text-base sm:text-lg text-stone-100 leading-relaxed">
+              "No, _____ would gum it. They'd flash their dusty standards at the wide-eyes..."
+            </p>
+          </div>
+
+          <p id="quizPromptHint" class="text-xs sm:text-sm text-stone-400 italic mb-6">
+            Translation hint: полицейские, легавые, копы
+          </p>
+
+          <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+          <div id="quizFeedback" class="hidden p-4 rounded-lg border mb-5 animate-fade-in">
+            <div id="quizFeedbackTitle" class="font-typewriter font-bold text-sm mb-1"></div>
+            <p id="quizFeedbackDesc" class="text-xs sm:text-sm text-stone-300 leading-relaxed"></p>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="quizNextBtn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+
+        <div id="quizSummary" class="hidden text-center py-6 animate-fade-in">
+          <div class="w-16 h-16 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto mb-4 text-2xl">
+            🕵️‍♂️
+          </div>
+          <h3 class="font-serif-noir text-2xl font-bold text-stone-100 mb-2">Interrogation Concluded</h3>
+          <p id="quizFinalVerdict" class="text-stone-300 text-sm max-w-md mx-auto mb-6">
+            Sharp work, detective. You handle The Pin and Brendan's underworld lingo like a seasoned gumshoe.
+          </p>
+          <div class="inline-block bg-[#0b0c0e] border border-stone-800 px-6 py-4 rounded-xl mb-6">
+            <div class="font-typewriter text-xs text-stone-400 uppercase mb-1">Final Score</div>
+            <div id="quizFinalScore" class="font-serif-noir text-3xl font-extrabold text-amber-400">8 / 10</div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="showQuizSetup()" class="px-5 py-2.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-stone-200 font-typewriter font-bold text-sm transition">
+              Change Pool
+            </button>
+            <button onclick="startQuiz()" class="px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition">
+              Run Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 4: FIELD NOTES (CUSTOM VOCAB) -->
+    <section id="view-custom" class="hidden animate-fade-in max-w-3xl mx-auto">
+      <div class="dossier-card rounded-xl p-6 sm:p-8 border border-stone-800 mb-6">
+        <div class="flex items-center justify-between border-b border-stone-800 pb-4 mb-5">
+          <div>
+            <h2 class="font-serif-noir text-xl sm:text-2xl font-bold text-stone-100">Detective's Field Notes</h2>
+            <p class="font-typewriter text-xs text-stone-400 mt-1">
+              Spotted a sharp expression while reading the script? File it directly into your permanent case archive.
+            </p>
+          </div>
+          <span class="stamp-badge font-typewriter text-[10px] font-bold px-2 py-0.5">NEW LEAD</span>
+        </div>
+
+        <form id="customWordForm" onsubmit="addCustomWord(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Word or Expression (EN) *</label>
+              <input type="text" id="cwWord" required placeholder="e.g., heavy / flatfoot"
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Phonetics & Part of Speech</label>
+              <input type="text" id="cwPhonetic" placeholder="e.g., /ˈhevi/ • n. (slang)"
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Russian Translation *</label>
+              <input type="text" id="cwTranslation" required placeholder="e.g., вышибала, громила"
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Category</label>
+              <select id="cwCategory" class="category-select w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none">
+                <option value="noir">Criminal Slang</option>
+                <option value="idioms">Character Idioms</option>
+                <option value="stage">Stage & Atmosphere</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Suspect / Speaker</label>
+              <select id="cwCharacter" class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none">
+                <option value="brendan">Brendan Frye</option>
+                <option value="pin">The Pin</option>
+                <option value="laura">Laura Dannon</option>
+                <option value="brain">The Brain</option>
+                <option value="kara">Kara</option>
+                <option value="tug">Tugger</option>
+                <option value="dode">Dode</option>
+                <option value="trueman">Trueman (VP)</option>
+                <option value="remark">Stage Direction</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Screenplay Quote (EN) *</label>
+              <input type="text" id="cwQuote" required placeholder='e.g., "Tell your boys no knuckle business."'
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-typewriter text-xs text-stone-300 mb-1">Speaker / Page</label>
+              <input type="text" id="cwSpeaker" placeholder="e.g., BRENDAN (p. 95)"
+                class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Case Notes & Usage Context (EN)</label>
+            <textarea id="cwContext" rows="2" placeholder="Explain the nuance, origin, or dramatic context in the scene..."
+              class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3.5 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <span id="customSaveMsg" class="font-typewriter text-xs text-emerald-400 opacity-0 transition-opacity">
+              ✓ Evidence filed into the main Dossier!
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportCustomWords()"
+                class="px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 font-typewriter text-xs transition">
+                ↓ Export JSON
+              </button>
+              <label class="px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-300 font-typewriter text-xs transition cursor-pointer">
+                ↑ Import JSON
+                <input type="file" accept=".json" onchange="importCustomWords(event)" class="hidden" />
+              </label>
+              <button type="submit"
+                class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs sm:text-sm transition shadow-md">
+                + File into Archive
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="customWordsListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- MODE: SUSPECTS & THEIR SLANG -->
+    <section id="view-characters" class="hidden animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="font-serif-noir text-xl sm:text-2xl font-bold text-stone-100">Suspects & Their Slang</h2>
+          <p class="font-typewriter text-xs text-stone-400 mt-1">Who's who in San Clemente—and what underworld dialect they speak. Click any term to look it up in the Dossier.</p>
+        </div>
+        <span class="stamp-badge font-typewriter text-[10px] font-bold px-2 py-0.5 hidden sm:inline-block">PERSONS OF INTEREST</span>
+      </div>
+      <div id="charactersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- MODE: INVESTIGATION (ACTIVE STUDY METHODS) -->
+    <section id="view-learn" class="hidden animate-fade-in max-w-2xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-serif-noir text-xl font-bold text-stone-100">Investigation</h2>
+          <p class="font-typewriter text-xs text-stone-400">Active recall drills grouped automatically by suspect, category, and scene.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="learnMode" onchange="initLearn()" class="bg-[#14161a] border border-stone-700 rounded-lg px-3 py-1.5 text-xs font-typewriter text-stone-200 focus:border-amber-500 focus:outline-none">
+            <option value="match">1. Lineup Match (EN ↔ RU)</option>
+            <option value="spell">2. Wiretap Dictation (Type EN)</option>
+            <option value="cloze_type">3. Redacted Transcript (Fill Blank)</option>
+            <option value="reverse">4. Reverse Recall (RU → EN Choice)</option>
+            <option value="scramble">5. Cipher Reconstruction (Scramble)</option>
+          </select>
+          <select id="learnSource" onchange="initLearn()" class="bg-[#14161a] border border-stone-700 rounded-lg px-3 py-1.5 text-xs font-typewriter text-stone-200 focus:border-amber-500 focus:outline-none">
+            <option value="unlearned">Unsolved Clues</option>
+            <option value="new">New (Unreviewed)</option>
+            <option value="hard">Hard Clues</option>
+            <option value="due">Due Today</option>
+            <option value="all">All Clues</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="learnSetup" class="dossier-card rounded-xl p-6 border border-stone-800 mb-4">
+        <div id="learnMethodDesc" class="font-typewriter text-xs text-stone-300 bg-[#0b0c0e] border border-stone-800 rounded-lg p-3 mb-4 leading-relaxed">
+          Match English expressions with their Russian translations across connected case clusters.
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+          <div class="bg-[#0b0c0e] border border-stone-800 rounded-lg p-3">
+            <div id="learnStatGroups" class="font-serif-noir text-xl font-bold text-amber-400">0</div>
+            <div class="font-typewriter text-[10px] text-stone-500 uppercase">Clusters</div>
+          </div>
+          <div class="bg-[#0b0c0e] border border-stone-800 rounded-lg p-3">
+            <div id="learnStatWords" class="font-serif-noir text-xl font-bold text-cyan-400">0</div>
+            <div class="font-typewriter text-[10px] text-stone-500 uppercase">Clues</div>
+          </div>
+          <div class="bg-[#0b0c0e] border border-stone-800 rounded-lg p-3">
+            <div id="learnStatDone" class="font-serif-noir text-xl font-bold text-emerald-400">0</div>
+            <div class="font-typewriter text-[10px] text-stone-500 uppercase">Cleared</div>
+          </div>
+        </div>
+        <button onclick="startLearn()" class="w-full py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition shadow-md">Start Investigation</button>
+      </div>
+
+      <div id="learnPlay" class="hidden">
+        <div class="flex items-center justify-between mb-2 font-typewriter text-xs text-stone-400">
+          <span id="learnProgress">Cluster 1 of 1</span>
+          <span id="learnScore">Confirmed: 0</span>
+        </div>
+        <div class="h-1.5 bg-stone-800 rounded-full overflow-hidden mb-5">
+          <div id="learnProgressBar" class="h-full bg-gradient-to-r from-amber-600 to-amber-400 transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="learnBody" class="space-y-4"></div>
+        <div class="flex justify-end mt-5">
+          <button id="learnNextBtn" onclick="nextLearnGroup()" class="hidden px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition">Next Cluster →</button>
+        </div>
+      </div>
+
+      <div id="learnSummary" class="hidden text-center py-8">
+        <div class="w-16 h-16 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto mb-4 text-2xl">🏆</div>
+        <h3 class="font-serif-noir text-2xl font-bold text-stone-100 mb-2">Investigation Complete</h3>
+        <p id="learnSummaryText" class="text-stone-300 text-sm max-w-md mx-auto mb-6"></p>
+        <button onclick="initLearn()" class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-sm transition">Investigate Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="floatingAddBtn" onclick="openSelectionModal()"
+    class="hidden fixed z-50 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs shadow-2xl border border-amber-300 items-center gap-1.5 transition-transform transform hover:scale-105">
+    <span>+ File Clue</span>
+  </button>
+
+  <div id="vocabPopover" class="hidden fixed z-50 w-80 max-w-[92vw] dossier-card rounded-xl p-4 border-2 border-amber-500/60 shadow-2xl">
+    <div class="flex items-start justify-between gap-2 mb-1.5">
+      <div>
+        <div id="popWord" class="font-serif-noir text-lg font-bold text-amber-400"></div>
+        <div id="popPhonetic" class="font-typewriter text-[11px] text-stone-400"></div>
+      </div>
+      <button onclick="closeVocabPopover()" class="text-stone-400 hover:text-stone-200 font-typewriter text-xs px-1.5 py-0.5">✕</button>
+    </div>
+    <div id="popTranslation" class="text-sm font-bold text-stone-100 mb-2"></div>
+    <p id="popContext" class="text-xs text-stone-300 leading-relaxed mb-3"></p>
+    <div class="flex items-center justify-between pt-2 border-t border-stone-800">
+      <button id="popMarkBtn" class="font-typewriter text-[11px] px-2.5 py-1 rounded border transition"></button>
+      <button onclick="closeVocabPopover()" class="font-typewriter text-[11px] text-amber-400 hover:underline">Close</button>
+    </div>
+  </div>
+
+  <div id="selectionAddModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dossier-card w-full max-w-lg rounded-xl p-6 border-2 border-amber-500/50 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+        <div>
+          <span class="stamp-badge font-typewriter text-[10px] font-bold px-2 py-0.5 inline-block mb-1">
+            SCRIPT EVIDENCE
+          </span>
+          <h3 class="font-serif-noir text-xl font-bold text-stone-100">File Word or Phrase</h3>
+        </div>
+        <button onclick="closeSelectionModal()" class="text-stone-400 hover:text-stone-200 font-typewriter text-sm px-2 py-1">✕</button>
+      </div>
+
+      <form onsubmit="saveSelectedWordFromScript(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Word or Expression (EN) *</label>
+            <input type="text" id="selWordInput" required
+              class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm font-bold text-amber-400 focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Speaker / Page</label>
+            <input type="text" id="selSpeakerInput"
+              class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-xs font-typewriter text-stone-300 focus:border-amber-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="button" onclick="aiFillClue()" id="aiFillBtn"
+          class="w-full py-2.5 rounded-lg bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-typewriter font-bold text-xs transition flex items-center justify-center gap-2 shadow-md disabled:opacity-50">
+          <span>✨</span>
+          <span>Заполнить с помощью ИИ</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Russian Translation *</label>
+            <input type="text" id="selTranslationInput" required placeholder="Enter Russian translation..."
+              class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm text-stone-100 focus:border-amber-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Category</label>
+            <select id="selCategoryInput"
+              class="category-select w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-xs font-typewriter text-stone-100 focus:border-amber-500 focus:outline-none">
+              <option value="noir">Criminal Slang</option>
+              <option value="idioms">Character Idioms</option>
+              <option value="stage">Stage & Atmosphere</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-typewriter text-xs text-stone-300 mb-1">Suspect</label>
+            <select id="selCharacterInput"
+              class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-xs font-typewriter text-stone-100 focus:border-amber-500 focus:outline-none">
+              <option value="brendan">Brendan Frye</option>
+              <option value="pin">The Pin</option>
+              <option value="laura">Laura Dannon</option>
+              <option value="brain">The Brain</option>
+              <option value="kara">Kara</option>
+              <option value="tug">Tugger</option>
+              <option value="dode">Dode</option>
+              <option value="trueman">Trueman (VP)</option>
+              <option value="remark">Stage Direction</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-typewriter text-xs text-stone-300 mb-1">Full Line / Context from Script (EN) *</label>
+          <textarea id="selQuoteInput" rows="2" required
+            class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-xs font-typewriter text-stone-200 focus:border-amber-500 focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-typewriter text-xs text-stone-300 mb-1">Case Notes / Nuance (EN, optional)</label>
+          <input type="text" id="selNoteInput" placeholder="Why is this phrase used here? What happens in the scene?"
+            class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-xs text-stone-200 focus:border-amber-500 focus:outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeSelectionModal()"
+            class="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-xs text-stone-300">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs transition shadow-md">
+            Save & Highlight
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="supabaseModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="dossier-card w-full max-w-md rounded-xl p-6 border-2 border-cyan-500/50 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between border-b border-stone-800 pb-3 mb-4">
+        <div>
+          <span class="stamp-badge font-typewriter text-[10px] font-bold px-2 py-0.5 inline-block mb-1">CLOUD CASE FILE</span>
+          <h3 class="font-serif-noir text-xl font-bold text-stone-100">Supabase Sync</h3>
+        </div>
+        <button onclick="closeSbModal()" class="text-stone-400 hover:text-stone-200 font-typewriter text-sm px-2 py-1">✕</button>
+      </div>
+      <div class="space-y-3.5">
+        <div>
+          <label class="block font-typewriter text-xs text-stone-300 mb-1">Project URL *</label>
+          <input type="text" id="sbUrl" placeholder="https://xyzcompany.supabase.co"
+            class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm font-typewriter text-stone-100 focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-typewriter text-xs text-stone-300 mb-1">anon / public key *</label>
+          <input type="password" id="sbKey" placeholder="eyJhbGciOi..."
+            class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm font-typewriter text-stone-100 focus:border-cyan-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-typewriter text-xs text-stone-300 mb-1">Table Name</label>
+          <input type="text" id="sbTable" value="brick_state"
+            class="w-full bg-[#0b0c0e] border border-stone-700 rounded-lg px-3 py-2 text-sm font-typewriter text-stone-100 focus:border-cyan-500 focus:outline-none" />
+          <p class="font-typewriter text-[10px] text-stone-500 mt-1 leading-relaxed">SQL: create table brick_state (id text primary key, state jsonb, updated_at timestamptz default now());</p>
+        </div>
+        <div id="sbStatus" class="font-typewriter text-xs text-stone-400 bg-[#0b0c0e] border border-stone-800 rounded-lg px-3 py-2">Not connected</div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button onclick="sbDisconnect()" class="px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-xs text-stone-400 transition">Disconnect</button>
+          <div class="flex gap-2">
+            <button onclick="sbTest()" class="px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-xs text-stone-300 transition">Test</button>
+            <button onclick="saveSbConfig(false)" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-stone-950 font-typewriter font-bold text-xs transition">Save & Sync</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-6xl mx-auto px-4 py-8 mt-8 border-t border-stone-800/70 text-center font-typewriter text-xs text-stone-500">
+    Based on Rian Johnson's original screenplay <span class="text-stone-400">“Brick” (2005)</span> • All quotes cross-checked against the shooting script.
+  </footer>
+
+  <script>
+    const SCREENPLAY_PAGES = [
+  {
+    "page": 1,
+    "title": "Страница сценария 1",
+    "scene": "SUPER MAIN TITLES",
+    "text": "SUPER MAIN TITLES\n\nover a grimy concrete wall creeping by. We emerge from...\n\nEXT. RUNOFF TUNNEL - EARLY MORNING\n\nA gaping hole in the concrete side of a freeway. On the\nemBankment beside the hole BRENDAN FRYE squats, shoulders\nhunched. His dark eyes behind thin glasses watch the\nshallow stream of water which flows into the tunnel.\n\nTHE WATER\n\nnot more than six inches deep. Just beneath the surface a\nyoung woman's pale blue arm in gaudy bracelets bats against\nthe edge of her body like a docked boat. A pebble plinks\ninto the water beside it.1\n\nTITLE CARD OVER BLACK: \"2 DAYS PREVIOUS\"\nINT. LOCKER CAGE - DAY\n\nA single locker. That same arm, bracelets and all, slips a\nnote through the slats, then leaves quickly.\n\nAs the cage empties a lone figure slumps to the locker.\nOpens it. The note falls to his feet.\n\nThe figure is Brendan. He unfolds the note (folded in a\ntriangle) -- \"12:30 PICO & ALEXANDER\".\n\nA STREET SIGN\n\nPico and Alexander.2\n\nA WRIST WATCH\n12:43. Brendan looks up from the watch.\n\nEXT. STREET CORNER - DAY\n\nHe sits on the curb of a wide suburban street, eats lunch\nfrom a brown bag and watches a phone booth on the corner. He\nshows no surprise when it begins to ring. Brendan goes to\nthe phone and puts the receiver to his ear. Silence for a\nmoment, then a thin female voice from the phone.\n\n\n1\nOriginally Dode was later revealed to have been hiding above the tunnel.\n2\nThe street names were changed in production to match existing streets (we couldn’t\nafford to create custom street signs.)"
+  }
+];
+    const INITIAL_VOCAB = [
+      {
+        id: 1,
+        character: "brendan",
+        word: "bull / bulls",
+        phonetic: "/bʊl/ • n. (slang)",
+        category: "noir",
+        translation: "полицейские, легавые, копы",
+        quote: "No, bulls would gum it. They'd flash their dusty standards at the wide-eyes...",
+        speaker: "BRENDAN",
+        context: "Classic 1920s–40s American underworld slang for police officers. Used in the script as a deliberate nod to vintage hardboiled detective fiction."
+      },
+      {
+        id: 2,
+        character: "brendan",
+        word: "gum (something)",
+        phonetic: "/ɡʌm/ • v. (colloq.)",
+        category: "idioms",
+        translation: "испортить, пустить под откос, загубить дело",
+        quote: "I'm looking to find this big game the Pin's played, not to gum it...",
+        speaker: "BRENDAN",
+        context: "Colloquial verb (often 'gum up' or 'gum the works'): literally to clog a mechanism with gum or resin, ruining a carefully laid plan."
+      },
+      {
+        id: 3,
+        character: "brendan",
+        word: "yegg",
+        phonetic: "/jeɡ/ • n. (arch. slang)",
+        category: "noir",
+        translation: "медвежатник, взломщик, мелкий бандит",
+        quote: "...and probably find some yegg to pin, probably even the right one.",
+        speaker: "BRENDAN",
+        context: "Early 20th-century tramp and safecracker argot. Brendan uses it to strip street crime of glamour and frame it like a pulp detective novel."
+      },
+      {
+        id: 4,
+        character: "trueman",
+        word: "take the fall / fall guy",
+        phonetic: "/teɪk ðə fɔːl/ • idiom",
+        category: "noir",
+        translation: "принять удар на себя; козел отпущения",
+        quote: "There better be some meat at the end of this like you say, or at least a fall guy, or you're it.",
+        speaker: "TRUEMAN",
+        context: "'Take the fall' means taking the blame or prison time for someone else; a 'fall guy' is an expendable scapegoat set up to absorb the guilt."
+      },
+      {
+        id: 5,
+        character: "brendan",
+        word: "sap",
+        phonetic: "/sæp/ • n. (slang)",
+        category: "idioms",
+        translation: "простак, тюфяк, размазня",
+        quote: "Brad was a sap, you weren't, you were with him and so you were playing him...",
+        speaker: "BRENDAN",
+        context: "A gullible fool who is easily manipulated. Brendan's blunt assessment of jock Brad Bramish."
+      },
+      {
+        id: 6,
+        character: "brain",
+        word: "upper crust",
+        phonetic: "/ˈʌp.ər krʌst/ • n.",
+        category: "idioms",
+        translation: "сливки общества, элита",
+        quote: "When the upper crust does shady deeds they do them in different spots around town.",
+        speaker: "THE BRAIN",
+        context: "Originates from the prized top crust of a baked pie. In San Clemente High, it refers to the wealthy, Ivy-bound popular clique."
+      },
+      {
+        id: 7,
+        character: "brain",
+        word: "scrape / score",
+        phonetic: "/skreɪp/ /skɔːr/ • v.",
+        category: "noir",
+        translation: "разжиться, наскрести; достать товар, провернуть дело",
+        quote: "Ask any dope rat where their junk sprang they'll say they scraped it from that who scored it from this...",
+        speaker: "THE BRAIN",
+        context: "Both verbs denote obtaining contraband or money in street parlance; 'scrape' implies scavenging small amounts along the supply chain."
+      },
+      {
+        id: 8,
+        character: "brain",
+        word: "junk",
+        phonetic: "/dʒʌŋk/ • n. (slang)",
+        category: "noir",
+        translation: "наркотики, дурь, героин",
+        quote: "...no, the chem the junk must have been cut with put him down.",
+        speaker: "THE BRAIN",
+        context: "Classic mid-century American street slang for hard narcotics, specifically heroin."
+      },
+      {
+        id: 9,
+        character: "brendan",
+        word: "cut (something)",
+        phonetic: "/kʌt/ • v.",
+        category: "noir",
+        translation: "бодяжить, разбавлять (примесями)",
+        quote: "You hook one, take half, and cut it back to size, but you cut it bad.",
+        speaker: "BRENDAN",
+        context: "In narcotics slang, 'cutting' means diluting pure product with cheaper fillers to stretch volume—the fatal mistake driving the plot."
+      },
+      {
+        id: 10,
+        character: "brain",
+        word: "dope rat / rat",
+        phonetic: "/doʊp ræt/ • n.",
+        category: "noir",
+        translation: "торчок, мелкая сошка; стукач, крыса",
+        quote: "Ask any dope rat where their junk sprang...",
+        speaker: "THE BRAIN",
+        context: "'Rat' in underworld slang means an informant or traitor, while 'dope rat' describes a low-level addict at the bottom of the food chain."
+      },
+      {
+        id: 11,
+        character: "dode",
+        word: "shamus",
+        phonetic: "/ˈʃɑː.məs/ • n. (slang)",
+        category: "noir",
+        translation: "частный сыщик, детектив",
+        quote: "Don't need no blades, shamus. I just gotta squawk.",
+        speaker: "VOICE (DODE)",
+        context: "Colorful vintage slang (likely from Yiddish 'shammes', a caretaker/beadle) cemented in noir fiction as a synonym for private eye."
+      },
+      {
+        id: 12,
+        character: "brain",
+        word: "get the straight",
+        phonetic: "/ɡet ðə streɪt/ • phrase",
+        category: "idioms",
+        translation: "докопаться до правды, узнать реальное положение дел",
+        quote: "You think you can get the straight, maybe break some deserving teeth?",
+        speaker: "THE BRAIN",
+        context: "Short for 'the straight dope'—unvarnished truth and reliable facts stripped of lies or misdirection."
+      },
+      {
+        id: 13,
+        character: "brendan",
+        word: "powwow",
+        phonetic: "/ˈpaʊ.waʊ/ • n./v.",
+        category: "idioms",
+        translation: "совещание, стрелка, серьезный разговор",
+        quote: "...at least let's have a pow wow fore we start digging trenches.",
+        speaker: "BRENDAN",
+        context: "Borrowed from Algonquian languages (a council or ceremony); in colloquial American speech, a sit-down negotiation to settle terms."
+      },
+      {
+        id: 14,
+        character: "brain",
+        word: "square (things / accounts)",
+        phonetic: "/skwer/ • v./adj.",
+        category: "idioms",
+        translation: "уладить счеты, свести баланс; в расчете, честно",
+        quote: "She's smart, she knows the play, she's gunning to square things.",
+        speaker: "THE BRAIN",
+        context: "To 'square things' or 'be square' means settling debts, balancing accounts, or evening the score."
+      },
+      {
+        id: 15,
+        character: "laura",
+        word: "take a powder",
+        phonetic: "/teɪk ə ˈpaʊ.dər/ • idiom",
+        category: "idioms",
+        translation: "смыться, дать деру, внезапно исчезнуть",
+        quote: "Why did you take a powder the other night?",
+        speaker: "LAURA",
+        context: "Punchy 1930s–40s slang idiom meaning to slip away unnoticed or vanish without saying goodbye."
+      },
+      {
+        id: 16,
+        character: "brendan",
+        word: "clam (up)",
+        phonetic: "/klæm/ • v. (colloq.)",
+        category: "idioms",
+        translation: "замолчать, закрыться на замок, не проронить ни слова",
+        quote: "The ape blows or I clam.",
+        speaker: "BRENDAN",
+        context: "Like a clam snapping its shell shut—refusing to talk or divulge information under pressure."
+      },
+      {
+        id: 17,
+        character: "tug",
+        word: "lay low",
+        phonetic: "/leɪ loʊ/ • phrase",
+        category: "idioms",
+        translation: "залечь на дно, не отсвечивать, переждать бурю",
+        quote: "Everyone's just laying low. You're here with us, at my folks place.",
+        speaker: "TUGGER",
+        context: "Essential crime-fiction idiom: staying out of sight and keeping quiet until heat from rivals or police blows over."
+      },
+      {
+        id: 18,
+        character: "brendan",
+        word: "on the underneath",
+        phonetic: "/ɒn ðə ˌʌn.dərˈniːθ/ • phrase",
+        category: "noir",
+        translation: "в подполье, в тени, скрытно",
+        quote: "I'm going to start getting visible, and I need you on the underneath.",
+        speaker: "BRENDAN",
+        context: "Rian Johnson's signature neologism contrasting The Brain's covert, behind-the-scenes intelligence work with Brendan's overt moves."
+      },
+      {
+        id: 19,
+        character: "brendan",
+        word: "blow (a place / rehearsal)",
+        phonetic: "/bloʊ/ • v. (slang)",
+        category: "idioms",
+        translation: "свалить откуда-то, сорвать/прогулять (занятие)",
+        quote: "She's got rehearsal but she'll blow early.",
+        speaker: "BRENDAN",
+        context: "In street and teen slang, 'blow' means to bail out of a place or skip an obligation early."
+      },
+      {
+        id: 20,
+        character: "brendan",
+        word: "in a spot",
+        phonetic: "/ɪn ə spɒt/ • idiom",
+        category: "idioms",
+        translation: "в переделке, в тяжелом положении, в западне",
+        quote: "You're in a spot, I can get you out of it.",
+        speaker: "BRENDAN",
+        context: "Short for 'in a tight spot'—trapped in a dangerous predicament with no easy exit."
+      },
+      {
+        id: 21,
+        character: "trueman",
+        word: "go to bat for (someone)",
+        phonetic: "/ɡoʊ tuː bæt/ • idiom",
+        category: "idioms",
+        translation: "вступиться за кого-то, поддержать в трудную минуту",
+        quote: "If it's something I can't cover, I won't go to bat for you.",
+        speaker: "TRUEMAN",
+        context: "Baseball metaphor (stepping up to the plate on someone's behalf): actively defending or vouching for someone at personal risk."
+      },
+      {
+        id: 22,
+        character: "brendan",
+        word: "curtains",
+        phonetic: "/ˈkɜː.tənz/ • n. (slang)",
+        category: "noir",
+        translation: "конец, крышка, гибель",
+        quote: "If I get caught like that it's curtains anyway...",
+        speaker: "BRENDAN",
+        context: "Theatrical metaphor (the final curtain falling) used in noir slang to mean ruin, capture, or death."
+      },
+      {
+        id: 23,
+        character: "laura",
+        word: "AWOL",
+        phonetic: "/ˈeɪ.wɒl/ • acronym",
+        category: "idioms",
+        translation: "самовольно отсутствующий, пропавший без вести",
+        quote: "Em's been AWOL for a good month, nobody's seen her.",
+        speaker: "LAURA",
+        context: "Military acronym for Absent Without Leave, adopted in everyday speech for anyone who has vanished from their usual haunts."
+      },
+      {
+        id: 24,
+        character: "brendan",
+        word: "duck soup",
+        phonetic: "/dʌk suːp/ • idiom",
+        category: "idioms",
+        translation: "плевое дело, проще простого, семечки",
+        quote: "She trusts you. She wants in. It's duck soup.",
+        speaker: "BRENDAN",
+        context: "Early 20th-century American slang for an effortless task or an easy mark."
+      },
+      {
+        id: 25,
+        character: "brain",
+        word: "thick (as what-all)",
+        phonetic: "/θɪk/ • adj./slang",
+        category: "idioms",
+        translation: "тугодум, упрямец, непробиваемый",
+        quote: "Walk from it. Drop it. You're thick as what-all, Brendan.",
+        speaker: "THE BRAIN",
+        context: "Colloquial slang for stubborn or dense; 'thick as what-all' adds folksy emphasis to Brendan's refusal to back down."
+      },
+      {
+        id: 26,
+        character: "remark",
+        word: "lug",
+        phonetic: "/lʌɡ/ • n. (slang)",
+        category: "noir",
+        translation: "громила, верзила, бестолковый здоровяк",
+        quote: "A lug with a lumpish face is coming towards him.",
+        speaker: "STAGE DIRECTION (P. 62)",
+        context: "Slang noun for a hulking, slow-witted heavy—typically hired muscle."
+      },
+      {
+        id: 27,
+        character: "remark",
+        word: "nonchalant / nonchalantly",
+        phonetic: "/ˌnɒn.ʃəˈlɑːnt/ • adj.",
+        category: "stage",
+        translation: "невозмутимый, безразличный, с деланным равнодушием",
+        quote: "The Pin looks up at Brendan, whose face is loose and nonchalant.",
+        speaker: "STAGE DIRECTION (P. 83)",
+        context: "Defines Brendan's poker-faced demeanor—projecting cool indifference even when cornered by armed rivals."
+      },
+      {
+        id: 28,
+        character: "remark",
+        word: "smolder / smoldering",
+        phonetic: "/ˈsmoʊl.dər/ • v.",
+        category: "stage",
+        translation: "тлеть (без пламени); кипеть (о скрытой ярости)",
+        quote: "The cigarette still smolders on the ground.",
+        speaker: "STAGE DIRECTION (P. 18)",
+        context: "Works both literally (a dropped cigarette butt in the grass) and metaphorically for simmering tension in Johnson's stage directions."
+      },
+      {
+        id: 29,
+        character: "remark",
+        word: "sallow",
+        phonetic: "/ˈsæl.oʊ/ • adj.",
+        category: "stage",
+        translation: "болезненно-желтоватый, землистый (о цвете лица)",
+        quote: "Mid to late twenties. Sallow features, tired eyes.",
+        speaker: "STAGE DIRECTION (P. 51)",
+        context: "Visual shorthand introducing The Pin: an unhealthy, yellowish complexion reflecting his subterranean basement existence."
+      },
+      {
+        id: 30,
+        character: "remark",
+        word: "guttural",
+        phonetic: "/ˈɡʌt.ər.əl/ • adj.",
+        category: "stage",
+        translation: "гортанный, хриплый, глухой (о звуке или голосе)",
+        quote: "...the second is low, guttural and lost to the whistling wind.",
+        speaker: "STAGE DIRECTION (P. 109)",
+        context: "Adjective from the final scene's action lines, heightening the cold, harsh finality of Laura's parting whisper."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      LEARNED: 'brick_noir_learned_ids_v1',
+      CUSTOM: 'brick_noir_custom_words_v1',
+      THEME: 'brick_noir_theme_v1',
+      SCRIPT_PAGE: 'brick_noir_script_page_v1',
+      SRS: 'brick_noir_srs_v1',
+      SRS_STATS: 'brick_noir_srs_stats_v1',
+      CATEGORIES: 'brick_noir_categories_v1'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'noir', label: 'Criminal Slang' },
+      { id: 'idioms', label: 'Character Idioms' },
+      { id: 'stage', label: 'Stage & Atmosphere' }
+    ];
+
+    function safeGet(key, fallback) {
+      try {
+        if (typeof localStorage === 'undefined') return fallback;
+        const v = localStorage.getItem(key);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, value) {
+      try {
+        if (typeof localStorage === 'undefined') return false;
+        localStorage.setItem(key, value);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function safeParse(json, fallback) {
+      try {
+        return JSON.parse(json);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let learnedIds = new Set(safeParse(safeGet(STORAGE_KEYS.LEARNED, '[]'), []));
+    let customWords = safeParse(safeGet(STORAGE_KEYS.CUSTOM, '[]'), []);
+    let customCategories = safeParse(safeGet(STORAGE_KEYS.CATEGORIES, '[]'), []);
+    let currentCategoryFilter = 'all';
+    let currentScriptPageIdx = Math.min(
+      Math.max(0, Number(safeGet(STORAGE_KEYS.SCRIPT_PAGE, '0')) || 0),
+      Math.max(0, (typeof SCREENPLAY_PAGES !== 'undefined' ? SCREENPLAY_PAGES.length : 1) - 1)
+    );
+    let pendingSelectionData = null;
+    let suppressNextScriptClick = false;
+    let lastSelectionRange = null;
+
+    let fcDeck = [];
+    let fcIndex = 0;
+    let isFlipped = false;
+
+    let quizQuestions = [];
+    let quizCurrentIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    let srsMap = safeParse(safeGet(STORAGE_KEYS.SRS, '{}'), {});
+    let srsStats = safeParse(safeGet(STORAGE_KEYS.SRS_STATS, '{"totalReviews":0,"successes":0}'), { totalReviews: 0, successes: 0 });
+
+    function getAllWords() {
+      return [...INITIAL_VOCAB, ...customWords];
+    }
+
+    function saveSrs() {
+      safeSet(STORAGE_KEYS.SRS, JSON.stringify(srsMap));
+      safeSet(STORAGE_KEYS.SRS_STATS, JSON.stringify(srsStats));
+      if (typeof refreshClueStats === 'function') {
+        try { refreshClueStats(); } catch (e) {}
+      }
+      sbQueueSave();
+    }
+
+    function ensureSrsEntry(id) {
+      if (!srsMap[id]) {
+        srsMap[id] = {
+          due: 0,
+          interval: 0,
+          ease: 2.5,
+          reps: 0,
+          lapses: 0,
+          last: 0,
+          history: []
+        };
+      }
+      return srsMap[id];
+    }
+
+    function saveLearned() {
+      safeSet(STORAGE_KEYS.LEARNED, JSON.stringify([...learnedIds]));
+      sbQueueSave();
+      updateProgressUI();
+    }
+
+    function saveCustomWords() {
+      safeSet(STORAGE_KEYS.CUSTOM, JSON.stringify(customWords));
+      sbQueueSave();
+      updateCategoryButtonsCount();
+      updateProgressUI();
+    }
+
+    function speakEnglish(text) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const clean = String(text || '').split('/')[0].replace(/\(.*?\)/g, '').trim();
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakCurrentFlashcard() {
+      if (!fcDeck.length) return;
+      speakEnglish(fcDeck[fcIndex].word);
+    }
+
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.classList.toggle('theme-light', isLight);
+      document.getElementById('themeIcon').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    }
+
+    function toggleTheme() {
+      const nextTheme = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+      safeSet(STORAGE_KEYS.THEME, nextTheme);
+      applyTheme(nextTheme);
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['script', 'dictionary', 'flashcards', 'quiz', 'custom', 'characters', 'learn'];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !btnEl) return;
+        if (t === tabName) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.add('bg-amber-500', 'text-stone-950', 'shadow-md');
+          btnEl.classList.remove('text-stone-300', 'hover:bg-stone-800/80', 'hover:text-amber-300');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.remove('bg-amber-500', 'text-stone-950', 'shadow-md');
+          btnEl.classList.add('text-stone-300', 'hover:bg-stone-800/80', 'hover:text-amber-300');
+        }
+      });
+
+      hideFloatingAddBtn();
+      closeVocabPopover();
+
+      if (tabName === 'script') renderScriptPage();
+      if (tabName === 'flashcards') initFlashcards();
+      if (tabName === 'quiz') showQuizSetup();
+      if (tabName === 'custom') renderCustomWordsList();
+      if (tabName === 'characters') renderCharacters();
+      if (tabName === 'learn') initLearn();
+    }
+
+    function updateCategoryButtonsCount() {
+      const total = getAllWords().length;
+      const allBtn = document.querySelector('.cat-btn[data-cat="all"]');
+      if (allBtn) {
+        allBtn.textContent = `All (${total})`;
+      }
+    }
+
+    function updateProgressUI() {
+      const all = getAllWords();
+      const total = all.length;
+      const validLearnedCount = all.filter(w => learnedIds.has(w.id)).length;
+      const pct = total > 0 ? Math.round((validLearnedCount / total) * 100) : 0;
+
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressCount').textContent = `${validLearnedCount} / ${total}`;
+      document.getElementById('mobileProgressText').textContent = `${validLearnedCount}/${total}`;
+    }
+
+    function toggleLearned(id) {
+      if (learnedIds.has(id)) {
+        learnedIds.delete(id);
+      } else {
+        learnedIds.add(id);
+      }
+      saveLearned();
+      bumpStreak();
+      renderDictionary();
+      if (!document.getElementById('view-flashcards').classList.contains('hidden')) {
+        renderCurrentFlashcard();
+      }
+    }
+
+    function getAllCategories() {
+      return [...DEFAULT_CATEGORIES, ...customCategories];
+    }
+
+    const CHAR_NAMES = {
+      brendan: 'Brendan',
+      pin: 'The Pin',
+      laura: 'Laura',
+      brain: 'The Brain',
+      kara: 'Kara',
+      tug: 'Tugger',
+      dode: 'Dode',
+      trueman: 'Trueman',
+      remark: 'Stage Direction'
+    };
+    function getCharName(ch) { return CHAR_NAMES[ch] || ch; }
+
+    function getCategoryLabel(cat) {
+      if (cat === 'custom_only') return 'My Script Clippings';
+      const found = getAllCategories().find(c => c.id === cat);
+      if (found) return found.label;
+      switch (cat) {
+        case 'noir': return 'Criminal Slang';
+        case 'idioms': return 'Character Idioms';
+        case 'stage': return 'Stage & Atmosphere';
+        default: return cat || 'Dossier';
+      }
+    }
+
+    function getCategoryBadgeClasses(cat) {
+      switch (cat) {
+        case 'noir': return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        case 'idioms': return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        case 'stage': return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        default: return 'bg-violet-500/15 text-violet-300 border-violet-500/30';
+      }
+    }
+
+    function saveCustomCategories() {
+      safeSet(STORAGE_KEYS.CATEGORIES, JSON.stringify(customCategories));
+      renderCategoryUI();
+    }
+
+    function promptAddCategory() {
+      const name = (window.prompt('New category name:', '') || '').trim();
+      if (!name) return;
+      const id = 'cat_' + name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').replace(/^_|_$/g, '').slice(0, 32);
+      if (!id) return;
+      if (getAllCategories().some(c => c.id === id || c.label.toLowerCase() === name.toLowerCase())) {
+        alert('This category already exists.');
+        return;
+      }
+      customCategories.push({ id, label: name });
+      saveCustomCategories();
+      setCategoryFilter(id);
+    }
+
+    function renderCategoryUI() {
+      const host = document.getElementById('customCategoryButtons');
+      if (host) {
+        host.innerHTML = customCategories.map(c => `
+          <button onclick="setCategoryFilter('${c.id}')" data-cat="${c.id}"
+            class="cat-btn px-3 py-1.5 rounded-md font-typewriter text-xs text-violet-300 bg-stone-900 border border-stone-800 hover:border-violet-500/50 transition">
+            ${escapeHtml(c.label)}
+          </button>
+        `).join('');
+      }
+
+      document.querySelectorAll('select.category-select').forEach(sel => {
+        const current = sel.value;
+        sel.innerHTML = getAllCategories().map(c =>
+          `<option value="${c.id}">${escapeHtml(c.label)}</option>`
+        ).join('');
+        if ([...sel.options].some(o => o.value === current)) sel.value = current;
+      });
+
+      const fcSel = document.getElementById('flashcardCategory');
+      if (fcSel) {
+        const keep = fcSel.value;
+        const baseOpts = [
+          ['due', 'Due Today (SRS)'],
+          ['new', 'New Clues'],
+          ['hard', 'Hard Clues'],
+          ['all', 'All Clues'],
+          ['unlearned', 'Unsolved Only'],
+          ['custom_only', 'My Script Clippings']
+        ];
+        const catOpts = getAllCategories().map(c => [c.id, c.label]);
+        fcSel.innerHTML = [...baseOpts, ...catOpts].map(([v, l]) =>
+          `<option value="${v}">${escapeHtml(l)}</option>`
+        ).join('');
+        if ([...fcSel.options].some(o => o.value === keep)) fcSel.value = keep;
+      }
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === currentCategoryFilter;
+        if (active) {
+          btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40', 'font-bold');
+          btn.classList.remove('text-stone-400', 'text-violet-300', 'text-purple-300', 'bg-stone-900', 'border-stone-800');
+        } else {
+          btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40', 'font-bold');
+          if (!btn.className.includes('text-purple') && !btn.className.includes('text-violet')) {
+            btn.classList.add('text-stone-400', 'bg-stone-900', 'border-stone-800');
+          }
+        }
+      });
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      renderCategoryUI();
+      renderDictionary();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('statusFilter').value = 'all';
+      setCategoryFilter('all');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderDictionary() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('statusFilter').value;
+      const grid = document.getElementById('dictionaryGrid');
+      const emptyMsg = document.getElementById('emptyDictionaryMsg');
+
+      const filtered = getAllWords().filter(item => {
+        if (currentCategoryFilter === 'custom_only') {
+          if (!item.isCustom) return false;
+        } else if (currentCategoryFilter !== 'all' && item.category !== currentCategoryFilter) {
+          return false;
+        }
+        const isLearned = learnedIds.has(item.id);
+        if (statusFilter === 'learned' && !isLearned) return false;
+        if (statusFilter === 'unlearned' && isLearned) return false;
+
+        if (query) {
+          const hay = `${item.word} ${item.translation} ${item.quote} ${item.speaker} ${item.context}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const isLearned = learnedIds.has(item.id);
+        return `
+          <article class="dossier-card rounded-xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-typewriter text-[11px] px-2.5 py-0.5 rounded border ${getCategoryBadgeClasses(item.category)}">
+                    ${getCategoryLabel(item.category)}
+                  </span>
+                  ${item.isCustom ? '<span class="font-typewriter text-[10px] px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">Script Clipping</span>' : ''}
+                  ${item.character && item.character !== 'remark' ? `<span class="font-typewriter text-[10px] px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">${getCharName(item.character)}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleLearned('${item.id}')"
+                    class="font-typewriter text-[11px] px-2.5 py-1 rounded border transition ${
+                      isLearned
+                        ? 'stamp-learned font-bold'
+                        : 'border-stone-700 text-stone-400 hover:border-amber-500/60 hover:text-amber-300'
+                    }">
+                    ${isLearned ? '✓ Solved' : 'Mark Solved'}
+                  </button>
+                  <button onclick="jumpToScript('${item.id}')" title="Locate line in shooting script"
+                    class="font-typewriter text-[11px] px-2.5 py-1 rounded border border-stone-700 text-stone-400 hover:border-amber-500/60 hover:text-amber-300 transition">
+                    → Script
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-serif-noir text-2xl font-bold text-amber-400 leading-snug">
+                    ${escapeHtml(item.word)}
+                  </h3>
+                  <button onclick="speakEnglish('${escapeHtml(item.word).replace(/'/g, "\\'")}')" title="Listen"
+                    class="text-xs text-stone-400 hover:text-amber-300 transition px-1">🔊</button>
+                </div>
+                <div class="font-typewriter text-xs text-stone-400 mt-0.5">
+                  ${escapeHtml(item.phonetic)}
+                </div>
+                <div class="text-base sm:text-lg font-semibold text-stone-100 mt-2">
+                  ${escapeHtml(item.translation)}
+                </div>
+              </div>
+
+              <div class="bg-[#0b0c0e]/90 border-l-2 border-amber-500/80 p-3.5 rounded-r-lg mb-3">
+                <div class="font-typewriter text-[10px] uppercase tracking-wider text-cyan-400 font-bold mb-1">
+                  ${escapeHtml(item.speaker)}
+                </div>
+                <p class="font-typewriter text-xs sm:text-sm text-stone-200 italic leading-relaxed">
+                  “${escapeHtml(item.quote)}”
+                </p>
+              </div>
+            </div>
+
+            <p class="text-xs text-stone-300 leading-relaxed border-t border-stone-800/80 pt-3">
+              ${escapeHtml(item.context)}
+            </p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function initScriptSelector() {
+      const select = document.getElementById('scriptPageSelect');
+      select.innerHTML = SCREENPLAY_PAGES.map((p, idx) =>
+        `<option value="${idx}">Script Page ${p.page || (idx + 1)}</option>`
+      ).join('');
+      select.value = String(currentScriptPageIdx);
+    }
+
+    function goToScriptPage(idx) {
+      if (idx < 0 || idx >= SCREENPLAY_PAGES.length) return;
+      currentScriptPageIdx = idx;
+      safeSet(STORAGE_KEYS.SCRIPT_PAGE, String(idx));
+      document.getElementById('scriptPageSelect').value = String(idx);
+      hideFloatingAddBtn();
+      closeVocabPopover();
+      renderScriptPage();
+    }
+
+    function changeScriptPage(delta) {
+      goToScriptPage(currentScriptPageIdx + delta);
+    }
+
+    function buildHighlightedHtml(rawLine, searchTerm) {
+      const shouldHighlight = document.getElementById('highlightVocabToggle').checked;
+      let html = escapeHtml(rawLine);
+
+      if (shouldHighlight) {
+        const tokenMap = [];
+        getAllWords().forEach(item => {
+          const variants = item.word
+            .split('/')
+            .map(v => v.replace(/\(.*?\)/g, '').trim())
+            .filter(v => v.length >= 3);
+          variants.forEach(v => {
+            tokenMap.push({ phrase: v, item });
+          });
+        });
+
+        tokenMap.sort((a, b) => b.phrase.length - a.phrase.length);
+
+        const placeholders = [];
+        tokenMap.forEach(({ phrase, item }) => {
+          const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(?<![\\w>])${escapedPhrase}(?![\\w<])`, 'gi');
+          html = html.replace(regex, match => {
+            const tokenIndex = placeholders.length;
+            const customCls = item.isCustom ? ' is-custom-hl' : '';
+            placeholders.push(
+              `<span class="vocab-highlight${customCls}" onclick="showVocabPopover(event, '${item.id}')">${match}</span>`
+            );
+            return `@@HL_${tokenIndex}@@`;
+          });
+        });
+
+        html = html.replace(/@@HL_(\d+)@@/g, (_, idx) => placeholders[Number(idx)]);
+      }
+
+      if (searchTerm && searchTerm.length >= 2) {
+        const escapedSearch = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const sRegex = new RegExp(`(${escapedSearch})(?![^<]*>)`, 'gi');
+        html = html.replace(sRegex, '<mark class="script-search-match">$1</mark>');
+      }
+
+      return html;
+    }
+
+    function renderScriptPage() {
+      const pageObj = SCREENPLAY_PAGES[currentScriptPageIdx];
+      if (!pageObj) return;
+
+      const pageNum = pageObj.page || (currentScriptPageIdx + 1);
+      document.getElementById('scriptSceneHeader').textContent = pageObj.scene;
+      document.getElementById('scriptPageIndicator').textContent = `PAGE ${pageNum} / ${SCREENPLAY_PAGES.length}`;
+      document.getElementById('scriptBottomPage').textContent = `Page ${pageNum}`;
+      document.getElementById('prevPageBtn').disabled = currentScriptPageIdx === 0;
+      document.getElementById('nextPageBtn').disabled = currentScriptPageIdx === SCREENPLAY_PAGES.length - 1;
+
+      const searchTerm = document.getElementById('scriptSearchInput').value.trim();
+      const lines = pageObj.text.split('\n');
+      const area = document.getElementById('scriptContentArea');
+
+      area.innerHTML = lines.map((line, lineIdx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return `<div class="h-2" data-line-idx="${lineIdx}"></div>`;
+
+        const isSlugline = /^(INT\.|EXT\.|SUPER|TITLE CARD|FLASH CUT|BACK TO|CUT TO)/i.test(trimmed);
+        const isTransition = /^(FADE (IN|OUT|TO)|DISSOLVE TO|CUT TO|SMASH CUT)/i.test(trimmed);
+        const isInsert = /^(A [A-Z]|THE [A-Z]|TITLE CARD|LATER|CONTINUOUS)/.test(trimmed) && trimmed.length < 40 && !isSlugline;
+        const isParen = /^\(.+\)$/.test(trimmed);
+        const dialogueMatch = trimmed.match(/^([A-Z][A-Z0-9\s'().-]{0,32}?):\s+(.+)$/);
+        const isSpeakerCue = !isSlugline && !isTransition && !isParen
+          && /^[A-Z][A-Z0-9\s'().-]{1,34}$/.test(trimmed)
+          && !/^(THE WATER|A STREET|A WRIST|THE SYMBOL|THE ADDRESS|THE HORIZON|THE FAN|EMILY'S|BRENDAN'S|THE BRAIN|BIG STONER)$/.test(trimmed)
+          && trimmed.length <= 36;
+
+        if (isTransition) {
+          return `<div data-line-idx="${lineIdx}" class="sp-transition">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+        }
+
+        if (isSlugline) {
+          return `<div data-line-idx="${lineIdx}" class="sp-slug">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+        }
+
+        if (isSpeakerCue) {
+          return `<div data-line-idx="${lineIdx}" data-speaker="${escapeHtml(trimmed)}" class="sp-character">${escapeHtml(trimmed)}</div>`;
+        }
+
+        if (isParen) {
+          return `<div data-line-idx="${lineIdx}" class="sp-paren">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+        }
+
+        if (dialogueMatch) {
+          const speaker = dialogueMatch[1].trim();
+          const speech = dialogueMatch[2].trim();
+          const speechIsParen = /^\(.+\)$/.test(speech);
+          return `
+            <div data-line-idx="${lineIdx}" data-speaker="${escapeHtml(speaker)}">
+              <div class="sp-character">${escapeHtml(speaker)}</div>
+              ${speechIsParen
+                ? `<div class="sp-paren">${buildHighlightedHtml(speech, searchTerm)}</div>`
+                : `<div class="sp-dialogue">${buildHighlightedHtml(speech, searchTerm)}</div>`}
+            </div>
+          `;
+        }
+
+        let prevNonEmpty = '';
+        for (let i = lineIdx - 1; i >= 0; i--) {
+          const t = (lines[i] || '').trim();
+          if (t) { prevNonEmpty = t; break; }
+        }
+        const prevIsSpeaker = prevNonEmpty
+          && /^[A-Z][A-Z0-9\s'().-]{1,34}$/.test(prevNonEmpty)
+          && !/^(INT\.|EXT\.|SUPER|TITLE|FADE|DISSOLVE|FLASH|CUT)/.test(prevNonEmpty)
+          && prevNonEmpty.length <= 36;
+        const prevIsParen = /^\(.+\)$/.test(prevNonEmpty);
+
+        if ((prevIsSpeaker || prevIsParen) && !isInsert && trimmed.length > 0 && !/^(INT\.|EXT\.)/.test(trimmed)) {
+          return `<div data-line-idx="${lineIdx}" class="sp-dialogue">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+        }
+
+        if (isInsert && trimmed === trimmed.toUpperCase()) {
+          return `<div data-line-idx="${lineIdx}" class="sp-insert">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+        }
+
+        return `<div data-line-idx="${lineIdx}" class="sp-action">${buildHighlightedHtml(trimmed, searchTerm)}</div>`;
+      }).join('');
+    }
+
+    function handleScriptSearch() {
+      const q = document.getElementById('scriptSearchInput').value.trim().toLowerCase();
+      const box = document.getElementById('scriptSearchResults');
+      renderScriptPage();
+
+      if (q.length < 2) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      SCREENPLAY_PAGES.forEach((p, idx) => {
+        p.text.split('\n').forEach(line => {
+          if (line.toLowerCase().includes(q)) {
+            matches.push({ idx, pageNum: p.page || (idx + 1), line: line.trim() });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-2 text-xs font-typewriter text-stone-400">No matches found</div>`;
+      } else {
+        box.innerHTML = matches.slice(0, 12).map(m => `
+          <button onclick="goToScriptPage(${m.idx}); document.getElementById('scriptSearchResults').classList.add('hidden');"
+            class="w-full text-left p-2 rounded-lg hover:bg-stone-800 transition block">
+            <div class="font-typewriter text-[10px] text-amber-400 font-bold">Page ${m.pageNum}</div>
+            <div class="text-xs text-stone-300 truncate">${escapeHtml(m.line)}</div>
+          </button>
+        `).join('');
+      }
+      box.classList.remove('hidden');
+    }
+
+    function showVocabPopover(event, wordId) {
+      event.stopPropagation();
+      hideFloatingAddBtn();
+
+      const item = getAllWords().find(w => String(w.id) === String(wordId));
+      if (!item) return;
+
+      const pop = document.getElementById('vocabPopover');
+      document.getElementById('popWord').textContent = item.word;
+      document.getElementById('popPhonetic').textContent = item.phonetic;
+      document.getElementById('popTranslation').textContent = item.translation;
+      document.getElementById('popContext').textContent = item.context;
+
+      const markBtn = document.getElementById('popMarkBtn');
+      const isLearned = learnedIds.has(item.id);
+      markBtn.textContent = isLearned ? '✓ Solved' : 'Mark Solved';
+      markBtn.className = isLearned
+        ? 'font-typewriter text-[11px] px-2.5 py-1 rounded border stamp-learned'
+        : 'font-typewriter text-[11px] px-2.5 py-1 rounded border border-stone-700 text-stone-300 hover:border-amber-500';
+      markBtn.onclick = () => {
+        toggleLearned(item.id);
+        showVocabPopover(event, item.id);
+      };
+
+      pop.classList.remove('hidden');
+      const rect = event.target.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 240, rect.bottom + 8);
+      const left = Math.min(window.innerWidth - 335, Math.max(12, rect.left));
+      pop.style.top = `${Math.max(12, top)}px`;
+      pop.style.left = `${left}px`;
+    }
+
+    function closeVocabPopover() {
+      document.getElementById('vocabPopover').classList.add('hidden');
+    }
+
+    function hideFloatingAddBtn() {
+      const btn = document.getElementById('floatingAddBtn');
+      if (!btn) return;
+      btn.classList.add('hidden');
+      btn.classList.remove('flex');
+    }
+
+    function showFloatingAddBtn(range) {
+      try {
+        lastSelectionRange = range.cloneRange();
+      } catch (e) {
+        lastSelectionRange = range;
+      }
+      const rect = range.getBoundingClientRect();
+      const btn = document.getElementById('floatingAddBtn');
+      if (!btn) return;
+      btn.classList.remove('hidden');
+      btn.classList.add('flex');
+      const left = Math.max(12, Math.min(window.innerWidth - Math.min(btn.offsetWidth || 210, 220) - 12, rect.left));
+      btn.style.top = `${Math.max(12, rect.top - 48)}px`;
+      btn.style.left = `${left}px`;
+    }
+
+    function applyVisibleSelection(range) {
+      try {
+        const sel = window.getSelection();
+        if (!sel) return;
+        sel.removeAllRanges();
+        sel.addRange(range.cloneRange());
+      } catch (e) {}
+    }
+
+    function handleScriptWordClick(event) {
+      if (suppressNextScriptClick) {
+        suppressNextScriptClick = false;
+        return;
+      }
+      const area = document.getElementById('scriptContentArea');
+      if (!area || document.getElementById('view-script').classList.contains('hidden')) return;
+      if (event.target.closest('.vocab-highlight')) return;
+      const existing = window.getSelection();
+      if (existing && !existing.isCollapsed && existing.toString().trim().length >= 2) {
+        return;
+      }
+      const caret = document.caretRangeFromPoint
+        ? document.caretRangeFromPoint(event.clientX, event.clientY)
+        : null;
+      if (!caret || !caret.startContainer || caret.startContainer.nodeType !== Node.TEXT_NODE || !area.contains(caret.startContainer)) return;
+      const node = caret.startContainer;
+      const text = node.textContent || '';
+      let offset = caret.startOffset;
+      if (offset === text.length && offset > 0) offset--;
+      const isWordChar = ch => /[A-Za-z0-9'’_-]/.test(ch || '');
+      if (!isWordChar(text[offset])) {
+        if (isWordChar(text[offset + 1])) offset++;
+        else if (isWordChar(text[offset - 1])) offset--;
+        else return;
+      }
+      let start = offset, end = offset + 1;
+      while (start > 0 && isWordChar(text[start - 1])) start--;
+      while (end < text.length && isWordChar(text[end])) end++;
+      const word = text.slice(start, end).trim();
+      if (word.length < 2) return;
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, end);
+      const block = node.parentElement?.closest('[data-line-idx]');
+      const pageObj = SCREENPLAY_PAGES[currentScriptPageIdx];
+      let speaker = `BRICK (p. ${pageObj.page})`;
+      let quote = block?.textContent?.trim() || word;
+      if (block) {
+        const lineIdx = Number(block.getAttribute('data-line-idx'));
+        const sourceLines = pageObj.text.split('\n');
+        const rawLine = (sourceLines[lineIdx] || '').trim();
+        const dialogueMatch = rawLine.match(/^([A-Z][A-Z\s'().-]+):\s*(.+)$/);
+        if (dialogueMatch) {
+          speaker = `${dialogueMatch[1].trim()} (p. ${pageObj.page})`;
+          quote = dialogueMatch[2].trim();
+        } else {
+          quote = rawLine || quote;
+          for (let i = lineIdx - 1; i >= Math.max(0, lineIdx - 5); i--) {
+            const cue = (sourceLines[i] || '').trim();
+            if (/^[A-Z][A-Z\s'().-]{1,34}$/.test(cue) && !/^(INT\.|EXT\.|SUPER|TITLE CARD|THE WATER)/.test(cue)) {
+              speaker = `${cue} (p. ${pageObj.page})`;
+              break;
+            }
+            if (cue && !/^\(.+\)$/.test(cue)) break;
+          }
+        }
+      }
+      pendingSelectionData = { word, speaker, quote };
+      applyVisibleSelection(range);
+      showFloatingAddBtn(range);
+      event.preventDefault();
+    }
+
+    function handleScriptSelection() {
+      const scriptView = document.getElementById('view-script');
+      if (!scriptView || scriptView.classList.contains('hidden')) return;
+
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed) {
+        return;
+      }
+
+      const selectedText = selection.toString().trim().replace(/\s+/g, ' ');
+      if (selectedText.length < 2 || selectedText.length > 140) {
+        hideFloatingAddBtn();
+        return;
+      }
+
+      const area = document.getElementById('scriptContentArea');
+      const range = selection.getRangeAt(0);
+      if (!area.contains(range.startContainer) || !area.contains(range.endContainer)) {
+        hideFloatingAddBtn();
+        return;
+      }
+
+      suppressNextScriptClick = true;
+      setTimeout(() => { suppressNextScriptClick = false; }, 400);
+
+      const findLineBlock = node => {
+        let el = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+        while (el && el !== area && !el.hasAttribute('data-line-idx')) el = el.parentElement;
+        return el && el !== area ? el : null;
+      };
+      const startBlock = findLineBlock(range.startContainer);
+      const endBlock = findLineBlock(range.endContainer);
+      const pageObj = SCREENPLAY_PAGES[currentScriptPageIdx];
+      let speaker = `BRICK (p. ${pageObj.page})`;
+      let quote = selectedText;
+
+      if (startBlock && startBlock === endBlock) {
+        const lineIdx = Number(startBlock.getAttribute('data-line-idx'));
+        const rawLine = pageObj.text.split('\n')[lineIdx] || '';
+        const dialogueMatch = rawLine.trim().match(/^([A-Z][A-Z\s'().-]+):\s*(.+)$/);
+        if (dialogueMatch) {
+          speaker = `${dialogueMatch[1].trim()} (p. ${pageObj.page})`;
+          quote = dialogueMatch[2].trim();
+        } else {
+          quote = rawLine.trim() || startBlock.textContent.trim();
+          const sourceLines = pageObj.text.split('\n');
+          for (let i = lineIdx - 1; i >= Math.max(0, lineIdx - 5); i--) {
+            const cue = (sourceLines[i] || '').trim();
+            if (/^[A-Z][A-Z\s'().-]{1,34}$/.test(cue) && !/^(INT\.|EXT\.|SUPER|TITLE CARD|THE WATER)/.test(cue)) {
+              speaker = `${cue} (p. ${pageObj.page})`;
+              break;
+            }
+            if (cue && !/^\(.+\)$/.test(cue)) break;
+          }
+        }
+      } else if (startBlock || endBlock) {
+        const blocks = [startBlock, endBlock].filter(Boolean);
+        quote = [...new Set(blocks)].map(el => el.textContent.trim()).join(' … ') || selectedText;
+      }
+
+      pendingSelectionData = {
+        word: selectedText.replace(/^[.,!?;:"'()]+|[.,!?;:"'()]+$/g, ''),
+        speaker,
+        quote
+      };
+
+      showFloatingAddBtn(range);
+    }
+
+    const scriptAreaForPress = document.getElementById('scriptContentArea');
+    let scriptLongPressTimer = null;
+    let scriptLongPressTriggered = false;
+    let scriptPointerStart = null;
+
+    if (scriptAreaForPress) {
+      scriptAreaForPress.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' || event.target.closest('.vocab-highlight')) return;
+        scriptLongPressTriggered = false;
+        scriptPointerStart = { x: event.clientX, y: event.clientY, target: event.target };
+        clearTimeout(scriptLongPressTimer);
+        scriptLongPressTimer = setTimeout(() => {
+          if (!scriptPointerStart) return;
+          scriptLongPressTriggered = true;
+          handleScriptWordClick({ clientX: scriptPointerStart.x, clientY: scriptPointerStart.y, target: scriptPointerStart.target, preventDefault() {} });
+        }, 480);
+      }, { passive: true });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(name => scriptAreaForPress.addEventListener(name, () => {
+        clearTimeout(scriptLongPressTimer);
+        scriptPointerStart = null;
+      }, { passive: true }));
+
+      scriptAreaForPress.addEventListener('click', event => {
+        if (scriptLongPressTriggered) { event.preventDefault(); scriptLongPressTriggered = false; return; }
+        handleScriptWordClick(event);
+      });
+    }
+
+    document.addEventListener('mouseup', handleScriptSelection);
+    document.addEventListener('touchend', () => setTimeout(handleScriptSelection, 80), { passive: true });
+    document.addEventListener('click', event => {
+      const addBtn = document.getElementById('floatingAddBtn');
+      if (!addBtn || !scriptAreaForPress) return;
+      if (!addBtn.classList.contains('hidden') && !scriptAreaForPress.contains(event.target) && !addBtn.contains(event.target)) {
+        hideFloatingAddBtn();
+      }
+    });
+    document.addEventListener('keyup', event => {
+      if (['Shift', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) handleScriptSelection();
+    });
+
+    function openSelectionModal() {
+      if (!pendingSelectionData) return;
+      hideFloatingAddBtn();
+
+      document.getElementById('selWordInput').value = pendingSelectionData.word;
+      document.getElementById('selSpeakerInput').value = pendingSelectionData.speaker;
+      document.getElementById('selQuoteInput').value = pendingSelectionData.quote;
+      document.getElementById('selTranslationInput').value = '';
+      document.getElementById('selNoteInput').value = '';
+
+      document.getElementById('selectionAddModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('selTranslationInput').focus(), 50);
+    }
+
+    function closeSelectionModal() {
+      document.getElementById('selectionAddModal').classList.add('hidden');
+      window.getSelection()?.removeAllRanges();
+    }
+
+    function saveSelectedWordFromScript(e) {
+      e.preventDefault();
+      const word = document.getElementById('selWordInput').value.trim();
+      const speaker = document.getElementById('selSpeakerInput').value.trim() || 'BRICK (2005)';
+      const translation = document.getElementById('selTranslationInput').value.trim();
+      const category = document.getElementById('selCategoryInput').value;
+      const quote = document.getElementById('selQuoteInput').value.trim();
+      const note = document.getElementById('selNoteInput').value.trim();
+
+      if (!word || !quote) return;
+      if (!translation) {
+        alert('Please enter a Russian translation so the clue can be filed.');
+        document.getElementById('selTranslationInput').focus();
+        return;
+      }
+
+      const duplicate = getAllWords().find(item => item.word.toLowerCase() === word.toLowerCase());
+      if (duplicate) {
+        alert('This term is already in the archive. Search for it in the Dossier tab.');
+        closeSelectionModal();
+        return;
+      }
+
+      const newEntry = {
+        id: 'custom_' + Date.now(),
+        word,
+        phonetic: '• clipped from script',
+        category,
+        translation,
+        quote,
+        speaker,
+        context: note || `Clipped from screenplay line: "${quote}" (${speaker}).`,
+        character: document.getElementById('selCharacterInput') ? document.getElementById('selCharacterInput').value : 'remark',
+        isCustom: true
+      };
+
+      customWords.unshift(newEntry);
+      saveCustomWords();
+      renderDictionary();
+      renderScriptPage();
+      closeSelectionModal();
+    }
+
+    function exportCustomWords() {
+      const dataStr = JSON.stringify(customWords, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'brick_custom_vocab.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importCustomWords(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            const existingIds = new Set(customWords.map(w => w.id));
+            parsed.forEach(item => {
+              if (item && item.word && item.translation && !existingIds.has(item.id)) {
+                customWords.push({ ...item, isCustom: true });
+              }
+            });
+            saveCustomWords();
+            renderDictionary();
+            renderCustomWordsList();
+            renderScriptPage();
+          }
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function refreshClueStats() {
+      const { due, neu, hard, mastered } = getSrsBuckets();
+      const dueEl = document.getElementById('fcStatDue');
+      const newEl = document.getElementById('fcStatNew');
+      const hardEl = document.getElementById('fcStatHard');
+      const mastEl = document.getElementById('fcStatMastered');
+      if (dueEl) dueEl.textContent = due.length;
+      if (newEl) newEl.textContent = neu.length;
+      if (hardEl) hardEl.textContent = hard.length;
+      if (mastEl) mastEl.textContent = mastered.length;
+
+      const badge = document.getElementById('srsDueBadge');
+      if (badge) {
+        if (due.length > 0) {
+          badge.textContent = due.length > 99 ? '99+' : String(due.length);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function initFlashcards() {
+      const cat = document.getElementById('flashcardCategory')?.value || 'due';
+      const all = getAllWords();
+      const { due, neu, hard } = getSrsBuckets();
+
+      if (cat === 'due') {
+        fcDeck = due.length ? [...due] : neu.slice(0, 15);
+        if (fcDeck.length === 0) fcDeck = [...all];
+      } else if (cat === 'new') {
+        fcDeck = neu.length ? [...neu] : [...all];
+      } else if (cat === 'hard') {
+        fcDeck = hard.length ? [...hard] : (due.length ? [...due] : [...all]);
+      } else if (cat === 'all') {
+        fcDeck = [...all];
+      } else if (cat === 'unlearned') {
+        fcDeck = all.filter(w => !learnedIds.has(w.id));
+        if (fcDeck.length === 0) fcDeck = [...all];
+      } else if (cat === 'custom_only') {
+        fcDeck = all.filter(w => w.isCustom);
+        if (fcDeck.length === 0) fcDeck = [...all];
+      } else {
+        fcDeck = all.filter(w => w.category === cat);
+        if (fcDeck.length === 0) fcDeck = [...all];
+      }
+
+      const groups = autoGroupDeck(fcDeck);
+      groups.forEach(g => { for (let i = g.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [g[i], g[j]] = [g[j], g[i]]; } });
+      fcDeck = groups.flat();
+
+      fcIndex = 0;
+      isFlipped = false;
+      const inner = document.getElementById('flashcardInner');
+      if (inner) inner.classList.remove('is-flipped');
+      refreshClueStats();
+      renderCurrentFlashcard();
+    }
+
+    function renderCurrentFlashcard() {
+      if (!fcDeck.length) {
+        const counter = document.getElementById('fcCounter');
+        if (counter) counter.textContent = 'No clues in this queue';
+        return;
+      }
+      const card = fcDeck[fcIndex];
+      const hideInQuote = document.getElementById('clozeModeToggle')?.checked;
+
+      document.getElementById('fcCounter').textContent = `Clue ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fcCatBadge').textContent = getCategoryLabel(card.category);
+      document.getElementById('fcWord').textContent = card.word;
+      document.getElementById('fcPhonetic').textContent = card.phonetic;
+      document.getElementById('fcSpeaker').textContent = card.speaker;
+
+      let quoteText = card.quote;
+      if (hideInQuote) {
+        const variants = card.word.split('/').map(v => v.replace(/\(.*?\)/g, '').trim()).filter(v => v.length >= 2).sort((a, b) => b.length - a.length);
+        for (const phrase of variants) {
+          const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(escaped, 'gi');
+          if (regex.test(quoteText)) {
+            quoteText = quoteText.replace(regex, '_____');
+            break;
+          }
+        }
+      }
+      document.getElementById('fcQuote').textContent = `“${quoteText}”`;
+
+      document.getElementById('fcBackWord').textContent = card.word;
+      document.getElementById('fcBackPhonetic').textContent = card.phonetic;
+      document.getElementById('fcTranslation').textContent = card.translation;
+      document.getElementById('fcQuoteFull').textContent = `“${card.quote}”`;
+      document.getElementById('fcContext').textContent = card.context;
+
+      const entry = ensureSrsEntry(card.id);
+      const statusEl = document.getElementById('fcBackStatus');
+      if (entry.reps >= 3 && entry.interval >= 7) {
+        statusEl.textContent = '✓ Mastered';
+        statusEl.className = 'font-typewriter text-xs px-2 py-0.5 rounded stamp-learned font-bold';
+      } else if (learnedIds.has(card.id) || entry.reps > 0) {
+        statusEl.textContent = entry.interval > 0 ? `interval ${entry.interval < 1 ? Math.round(entry.interval * 24 * 60) + 'm' : entry.interval.toFixed(1) + 'd'}` : 'In Progress';
+        statusEl.className = 'font-typewriter text-xs px-2 py-0.5 rounded bg-stone-800 text-stone-400';
+      } else {
+        statusEl.textContent = 'New Clue';
+        statusEl.className = 'font-typewriter text-xs px-2 py-0.5 rounded bg-cyan-900/40 text-cyan-300 border border-cyan-500/30';
+      }
+    }
+
+    function flipFlashcard() {
+      isFlipped = !isFlipped;
+      document.getElementById('flashcardInner').classList.toggle('is-flipped', isFlipped);
+    }
+
+    function nextFlashcard() {
+      if (!fcDeck.length) return;
+      isFlipped = false;
+      document.getElementById('flashcardInner').classList.remove('is-flipped');
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      setTimeout(renderCurrentFlashcard, 140);
+    }
+
+    function prevFlashcard() {
+      if (!fcDeck.length) return;
+      isFlipped = false;
+      document.getElementById('flashcardInner').classList.remove('is-flipped');
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      setTimeout(renderCurrentFlashcard, 140);
+    }
+
+    function rateCurrentClue(rating) {
+      if (!fcDeck.length) return;
+      const card = fcDeck[fcIndex];
+      const entry = ensureSrsEntry(card.id);
+      const now = Date.now();
+      srsStats.totalReviews = (srsStats.totalReviews || 0) + 1;
+
+      let nextIntervalDays = 0;
+      if (rating === 1) {
+        nextIntervalDays = 10 / (24 * 60);
+        entry.reps = 0;
+        entry.lapses = (entry.lapses || 0) + 1;
+        entry.ease = Math.max(1.3, (entry.ease || 2.5) - 0.2);
+      } else if (rating === 2) {
+        nextIntervalDays = 1;
+        entry.reps = (entry.reps || 0) + 1;
+        entry.ease = Math.max(1.3, (entry.ease || 2.5) - 0.15);
+      } else if (rating === 3) {
+        srsStats.successes = (srsStats.successes || 0) + 1;
+        entry.reps = (entry.reps || 0) + 1;
+        nextIntervalDays = entry.interval < 1 ? 3 : Math.max(3, entry.interval * (entry.ease || 2.5) * 0.9);
+        entry.ease = Math.min(3.0, (entry.ease || 2.5) + 0.05);
+      } else {
+        srsStats.successes = (srsStats.successes || 0) + 1;
+        entry.reps = (entry.reps || 0) + 1;
+        nextIntervalDays = entry.interval < 1 ? 7 : Math.max(7, entry.interval * (entry.ease || 2.5) * 1.3);
+        nextIntervalDays = Math.min(nextIntervalDays, 60);
+        entry.ease = Math.min(3.2, (entry.ease || 2.5) + 0.15);
+      }
+
+      entry.interval = nextIntervalDays;
+      entry.due = now + nextIntervalDays * MS_PER_DAY;
+      entry.last = now;
+      entry.history = entry.history || [];
+      entry.history.push({ t: now, rating, interval: nextIntervalDays });
+      if (entry.history.length > 30) entry.history.shift();
+
+      if (rating >= 3 && !learnedIds.has(card.id)) {
+        learnedIds.add(card.id);
+        saveLearned();
+        renderDictionary();
+      }
+
+      saveSrs();
+      bumpStreak();
+      refreshClueStats();
+
+      const cat = document.getElementById('flashcardCategory')?.value;
+      if (cat === 'due' || cat === 'new' || cat === 'hard') {
+        fcDeck.splice(fcIndex, 1);
+        if (fcDeck.length === 0) {
+          initFlashcards();
+          return;
+        }
+        if (fcIndex >= fcDeck.length) fcIndex = 0;
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+      }
+
+      isFlipped = false;
+      document.getElementById('flashcardInner').classList.remove('is-flipped');
+      setTimeout(renderCurrentFlashcard, 160);
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      document.getElementById('flashcardInner').classList.remove('is-flipped');
+      renderCurrentFlashcard();
+    }
+
+    let quizPoolMode = 'all';
+
+    function getQuizPool() {
+      const all = getAllWords();
+      if (quizPoolMode === 'custom') return all.filter(w => w.isCustom);
+      if (quizPoolMode === 'unlearned') return all.filter(w => !learnedIds.has(w.id));
+      if (quizPoolMode === 'learned') return all.filter(w => learnedIds.has(w.id));
+      return all;
+    }
+
+    function setQuizPool(mode) {
+      quizPoolMode = mode;
+      document.querySelectorAll('.quiz-pool-btn').forEach(btn => {
+        const active = btn.dataset.quizPool === mode;
+        if (active) {
+          btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40', 'font-bold');
+          btn.classList.remove('bg-stone-900', 'text-stone-300', 'border-stone-700');
+        } else {
+          btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-500/40', 'font-bold');
+          btn.classList.add('bg-stone-900', 'text-stone-300', 'border-stone-700');
+        }
+      });
+      const countEl = document.getElementById('quizPoolCount');
+      if (countEl) countEl.textContent = String(getQuizPool().length);
+    }
+
+    function showQuizSetup() {
+      const setup = document.getElementById('quizSetup');
+      if (setup) setup.classList.remove('hidden');
+      document.getElementById('quizBody').classList.add('hidden');
+      document.getElementById('quizSummary').classList.add('hidden');
+      setQuizPool(quizPoolMode);
+    }
+
+    function makeBlankedQuote(target) {
+      const phraseVariants = target.word
+        .split('/')
+        .map(v => v.replace(/\(.*?\)/g, '').trim())
+        .filter(v => v.length >= 2)
+        .sort((a, b) => b.length - a.length);
+
+      let blankQuote = target.quote;
+      let replaced = false;
+      for (const phrase of phraseVariants) {
+        const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(escaped, 'gi');
+        if (regex.test(blankQuote)) {
+          blankQuote = blankQuote.replace(regex, '_____');
+          replaced = true;
+          break;
+        }
+      }
+      if (!replaced && phraseVariants[0]) {
+        const token = phraseVariants[0].split(/\s+/)[0];
+        if (token.length >= 3) {
+          blankQuote = blankQuote.replace(new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '_____');
+        }
+      }
+      return blankQuote;
+    }
+
+    function startQuiz() {
+      const pool = getQuizPool();
+      if (pool.length === 0) {
+        alert('No entries in the selected pool. Clip phrases from the Script or pick another filter.');
+        showQuizSetup();
+        return;
+      }
+
+      const shuffled = [...pool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      const countSelect = document.getElementById('quizCountSelect');
+      const countVal = countSelect ? countSelect.value : '10';
+      const limit = countVal === 'all' ? shuffled.length : Math.min(Number(countVal) || 10, shuffled.length);
+      const selected = shuffled.slice(0, limit);
+      const fullPool = getAllWords();
+
+      quizQuestions = selected.map(target => {
+        const blankQuote = makeBlankedQuote(target);
+        const distractors = fullPool
+          .filter(w => String(w.id) !== String(target.id))
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        return { target, blankQuote, options };
+      });
+
+      quizCurrentIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+
+      const setup = document.getElementById('quizSetup');
+      if (setup) setup.classList.add('hidden');
+
+      document.getElementById('quizScore').textContent = '0';
+      document.getElementById('quizSummary').classList.add('hidden');
+      document.getElementById('quizBody').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizCurrentIndex];
+      if (!q) return;
+
+      quizAnswered = false;
+      document.getElementById('quizQuestionNum').textContent = `Question ${quizCurrentIndex + 1} of ${quizQuestions.length}`;
+      document.getElementById('quizCharacter').textContent = q.target.speaker;
+      document.getElementById('quizPromptQuote').textContent = `“${q.blankQuote}”`;
+      document.getElementById('quizPromptHint').textContent = `Russian translation: ${q.target.translation}`;
+
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quizOptions');
+      optionsContainer.innerHTML = q.options.map(opt => `
+        <button onclick="selectQuizOption('${opt.id}')"
+          class="quiz-opt-btn text-left p-3.5 rounded-lg bg-[#0b0c0e] hover:bg-stone-800/90 border border-stone-700 transition font-typewriter text-xs sm:text-sm text-stone-200">
+          <div class="font-bold text-amber-400">${escapeHtml(opt.word)}</div>
+          <div class="text-xs text-stone-400 mt-0.5 font-sans">${escapeHtml(opt.translation)}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(chosenId) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      bumpStreak();
+
+      const q = quizQuestions[quizCurrentIndex];
+      const isCorrect = String(chosenId) === String(q.target.id);
+      if (isCorrect) {
+        quizScore++;
+        document.getElementById('quizScore').textContent = String(quizScore);
+      }
+
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.disabled = true;
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      const fbTitle = document.getElementById('quizFeedbackTitle');
+      const fbDesc = document.getElementById('quizFeedbackDesc');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        fb.className = 'p-4 rounded-lg border border-emerald-500/40 bg-emerald-950/30 mb-5 animate-fade-in';
+        fbTitle.className = 'font-typewriter font-bold text-sm text-emerald-300 mb-1';
+        fbTitle.textContent = `✓ Confirmed: ${q.target.word}`;
+      } else {
+        fb.className = 'p-4 rounded-lg border border-rose-500/40 bg-rose-950/30 mb-5 animate-fade-in';
+        fbTitle.className = 'font-typewriter font-bold text-sm text-rose-300 mb-1';
+        fbTitle.textContent = `✕ Missed. Correct entry: ${q.target.word} (${q.target.translation})`;
+      }
+
+      fbDesc.textContent = q.target.context;
+
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.textContent = quizCurrentIndex + 1 < quizQuestions.length
+        ? 'Next Question →'
+        : 'Conclude Interrogation';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (quizCurrentIndex + 1 < quizQuestions.length) {
+        quizCurrentIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      document.getElementById('quizBody').classList.add('hidden');
+      document.getElementById('quizSummary').classList.remove('hidden');
+      document.getElementById('quizFinalScore').textContent = `${quizScore} / ${quizQuestions.length}`;
+
+      const ratio = quizScore / Math.max(1, quizQuestions.length);
+      let verdict = 'Decent warm-up, though San Clemente’s back alleys still hold a few linguistic traps.';
+      if (ratio >= 0.8) {
+        verdict = 'Sharp work, detective. You read Brendan and The Pin’s lines like a seasoned gumshoe.';
+      } else if (ratio >= 0.5) {
+        verdict = 'Solid progress—most of the core underworld slang is locked in.';
+      }
+      document.getElementById('quizFinalVerdict').textContent = verdict;
+    }
+
+    // =========================================================================
+    // MODE 4: FIELD NOTES (CUSTOM VOCAB)
+    // =========================================================================
+    function addCustomWord(event) {
+      event.preventDefault();
+
+      const word = document.getElementById('cwWord').value.trim();
+      const phonetic = document.getElementById('cwPhonetic').value.trim() || '• custom field note';
+      const translation = document.getElementById('cwTranslation').value.trim();
+      const category = document.getElementById('cwCategory').value;
+      const quote = document.getElementById('cwQuote').value.trim();
+      const speaker = document.getElementById('cwSpeaker').value.trim() || 'BRICK (2005)';
+      const context = document.getElementById('cwContext').value.trim() || 'Logged manually from the Brick shooting script.';
+
+      if (!word || !translation || !quote) return;
+
+      const newWord = {
+        id: 'custom_' + Date.now(),
+        word,
+        phonetic,
+        category,
+        translation,
+        quote,
+        speaker,
+        context,
+        character: document.getElementById('cwCharacter') ? document.getElementById('cwCharacter').value : 'remark',
+        isCustom: true
+      };
+
+      customWords.unshift(newWord);
+      saveCustomWords();
+      renderCustomWordsList();
+      renderDictionary();
+      renderScriptPage();
+
+      document.getElementById('customWordForm').reset();
+      const msg = document.getElementById('customSaveMsg');
+      msg.classList.remove('opacity-0');
+      setTimeout(() => msg.classList.add('opacity-0'), 2500);
+    }
+
+    function deleteCustomWord(id) {
+      customWords = customWords.filter(w => String(w.id) !== String(id));
+      learnedIds.delete(id);
+      saveLearned();
+      saveCustomWords();
+      renderCustomWordsList();
+      renderDictionary();
+      renderScriptPage();
+    }
+
+    function renderCustomWordsList() {
+      const container = document.getElementById('customWordsListContainer');
+      if (customWords.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 bg-[#14161a]/60 border border-dashed border-stone-800 rounded-xl font-typewriter text-xs text-stone-500">
+            Your field notebook is empty. Highlight a phrase in the Script tab or use the form above.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <h3 class="font-serif-noir text-lg font-bold text-stone-200">Filed Evidence (${customWords.length})</h3>
+        ${customWords.map(item => `
+          <div class="dossier-card rounded-xl p-4 flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-serif-noir text-lg font-bold text-amber-400">${escapeHtml(item.word)}</span>
+                <span class="font-typewriter text-[11px] px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                  ${getCategoryLabel(item.category)}
+                </span>
+              </div>
+              <div class="text-sm font-semibold text-stone-100 mt-1">${escapeHtml(item.translation)}</div>
+              <div class="font-typewriter text-xs text-stone-400 italic mt-1">“${escapeHtml(item.quote)}” — ${escapeHtml(item.speaker)}</div>
+            </div>
+            <button onclick="deleteCustomWord('${item.id}')" title="Delete entry"
+              class="px-2.5 py-1.5 rounded-lg bg-stone-900 hover:bg-rose-950/60 border border-stone-700 hover:border-rose-500/50 font-typewriter text-xs text-stone-400 hover:text-rose-300 transition">
+              ✕
+            </button>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // =========================================================================
+    // SRS BUCKETS HELPER
+    // =========================================================================
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    function getSrsBuckets() {
+      const now = Date.now();
+      const all = getAllWords();
+      const due = [];
+      const neu = [];
+      const hard = [];
+      const mastered = [];
+
+      all.forEach(w => {
+        const entry = ensureSrsEntry(w.id);
+        if (entry.due === 0) {
+          neu.push(w);
+        } else if (entry.due <= now) {
+          due.push(w);
+        }
+        if (entry.lapses >= 2 || (entry.reps > 0 && entry.ease < 2.0)) {
+          hard.push(w);
+        }
+        if (entry.reps >= 3 && entry.interval >= 7) {
+          mastered.push(w);
+        }
+      });
+
+      return { due, neu, hard, mastered, all };
+    }
+
+    // =========================================================================
+    // SUSPECTS & THEIR SLANG
+    // =========================================================================
+    const CHARACTER_DATA = [
+      { id: 'brendan', name: 'Brendan Frye', role: 'Lone-wolf high-school gumshoe investigating Emily’s disappearance', style: 'Dry, deadpan, sharp, laced with 1930s hardboiled detective argot', color: 'amber', examples: ['bull / bulls', 'gum (something)', 'yegg', 'on the underneath', 'clam (up)', 'duck soup'] },
+      { id: 'pin', name: 'The Pin', role: '26-year-old subterranean crime boss running San Clemente from his mom’s basement', style: 'Measured, pseudo-philosophical, weirdly polite, Tolkien fan in a black trenchcoat', color: 'cyan', examples: ['powwow', 'square (things / accounts)'] },
+      { id: 'laura', name: 'Laura Dannon', role: 'Femme fatale from the wealthy upper crust', style: 'Velvety, ironic, manipulative, masking calculation behind charm', color: 'rose', examples: ['take a powder', 'AWOL'] },
+      { id: 'brain', name: 'The Brain', role: 'Brendan’s glasses-wearing informant and intelligence analyst', style: 'Analytical, cautious, encyclopedic knowledge of every campus clique', color: 'emerald', examples: ['upper crust', 'get the straight', 'scrape / score', 'dope rat / rat', 'thick (as what-all)'] },
+      { id: 'kara', name: 'Kara', role: 'Theatrical drama-club dealer who weaponizes gossip and leverage', style: 'Flirtatious, barbed, dramatic, playing every angle', color: 'violet', examples: ['blow (a place / rehearsal)'] },
+      { id: 'tug', name: 'Tugger', role: 'The Pin’s volatile muscle and wheelman behind the black Mustang', style: 'Blunt, short-fused, streetwise', color: 'orange', examples: ['lay low', 'lug'] },
+      { id: 'dode', name: 'Dode', role: 'Scrawny stoner hanger-on from the Carrows dumpster crew', style: 'Jittery, paranoid, faux-tough', color: 'stone', examples: ['shamus'] },
+      { id: 'trueman', name: 'Gary Trueman (VP)', role: 'Assistant Vice Principal who treats the campus like a precinct', style: 'Bureaucratic, coercive, cutting quid-pro-quo deals', color: 'sky', examples: ['take the fall / fall guy', 'go to bat for (someone)'] }
+    ];
+
+    function renderCharacters() {
+      const grid = document.getElementById('charactersGrid');
+      if (!grid) return;
+      const all = getAllWords();
+      grid.innerHTML = CHARACTER_DATA.map(c => {
+        const words = all.filter(w => w.character === c.id);
+        const badges = words.length
+          ? words.map(w => `<button onclick="filterByWord('${escapeHtml(w.word).replace(/'/g, "\\'")}')" class="font-typewriter text-[11px] px-2.5 py-1 rounded bg-stone-900 hover:bg-amber-500/20 border border-stone-700 hover:border-amber-500/50 text-amber-300 transition">${escapeHtml(w.word)}</button>`).join('')
+          : c.examples.map(ex => `<button onclick="filterByWord('${ex.replace(/'/g, "\\'")}')" class="font-typewriter text-[11px] px-2.5 py-1 rounded bg-stone-900 hover:bg-amber-500/20 border border-stone-700 hover:border-amber-500/50 text-amber-300 transition">${escapeHtml(ex)}</button>`).join('');
+        return `
+          <article class="dossier-card rounded-xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h3 class="font-serif-noir text-xl font-bold text-amber-400">${escapeHtml(c.name)}</h3>
+                <span class="font-typewriter text-[10px] px-2 py-0.5 rounded bg-stone-800 text-stone-400 border border-stone-700">${words.length || c.examples.length} clues</span>
+              </div>
+              <p class="text-xs text-stone-300 mb-2">${escapeHtml(c.role)}</p>
+              <div class="bg-[#0b0c0e]/90 border-l-2 border-cyan-500/70 p-2.5 rounded-r text-xs text-stone-400 italic mb-3">
+                Speech profile: ${escapeHtml(c.style)}
+              </div>
+            </div>
+            <div>
+              <div class="font-typewriter text-[10px] uppercase text-stone-500 mb-1.5">Signature Lexicon:</div>
+              <div class="flex flex-wrap gap-1.5">${badges}</div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function filterByWord(word) {
+      switchTab('dictionary');
+      const inp = document.getElementById('searchInput');
+      if (inp) { inp.value = word; renderDictionary(); }
+    }
+
+    function jumpToScript(wordId) {
+      const item = getAllWords().find(w => String(w.id) === String(wordId));
+      if (!item) return;
+      const variants = item.word.split('/').map(v => v.replace(/\(.*?\)/g, '').trim()).filter(v => v.length >= 2);
+      const quoteFrag = (item.quote || '').replace(/^["“]|["”]$/g, '').slice(0, 28).trim();
+      let foundIdx = -1;
+      for (let i = 0; i < SCREENPLAY_PAGES.length; i++) {
+        const txt = SCREENPLAY_PAGES[i].text.toLowerCase();
+        if (quoteFrag && txt.includes(quoteFrag.toLowerCase())) { foundIdx = i; break; }
+      }
+      if (foundIdx === -1) {
+        for (let i = 0; i < SCREENPLAY_PAGES.length; i++) {
+          const txt = SCREENPLAY_PAGES[i].text.toLowerCase();
+          if (variants.some(v => txt.includes(v.toLowerCase()))) { foundIdx = i; break; }
+        }
+      }
+      switchTab('script');
+      if (foundIdx >= 0) {
+        goToScriptPage(foundIdx);
+        const inp = document.getElementById('scriptSearchInput');
+        if (inp) { inp.value = variants[0] || ''; handleScriptSearch(); const box = document.getElementById('scriptSearchResults'); if (box) box.classList.add('hidden'); }
+      }
+    }
+
+    // =========================================================================
+    // INVESTIGATION (ACTIVE RECALL & STUDY METHODS)
+    // =========================================================================
+    function extractPageNum(w) {
+      const m = (w.speaker || '').match(/(\d+)/);
+      return m ? Number(m[1]) : 999;
+    }
+
+    function autoGroupDeck(words) {
+      if (!words.length) return [];
+      const sorted = [...words].sort((a, b) => {
+        const ca = a.character || a.category || 'z';
+        const cb = b.character || b.category || 'z';
+        if (ca !== cb) return ca.localeCompare(cb);
+        return extractPageNum(a) - extractPageNum(b);
+      });
+      const groups = [];
+      let cur = [];
+      for (const w of sorted) {
+        if (cur.length === 0) { cur.push(w); continue; }
+        const prev = cur[cur.length - 1];
+        const sameKey = (w.character && w.character === prev.character) || (w.category === prev.category);
+        if (cur.length < 4 && sameKey) {
+          cur.push(w);
+        } else {
+          groups.push(cur);
+          cur = [w];
+        }
+      }
+      if (cur.length) groups.push(cur);
+      return groups;
+    }
+
+    let learnGroups = [];
+    let learnGroupIdx = 0;
+    let learnScore = 0;
+    let learnTotalItems = 0;
+    let learnSelLeft = null;
+    let learnMatched = new Set();
+
+    const METHOD_DESCRIPTIONS = {
+      match: 'LINEUP MATCH: Pair each English underworld expression on the left with its Russian translation on the right.',
+      spell: 'WIRETAP DICTATION: Read the Russian translation, listen to the audio prompt if needed, and type the exact English term.',
+      cloze_type: 'REDACTED TRANSCRIPT: Examine the screenplay dialogue with a redacted term (_____) and type the exact missing word or phrase.',
+      reverse: 'REVERSE RECALL: Given the Russian translation and case context, identify the matching English expression among four suspects.',
+      scramble: 'CIPHER RECONSTRUCTION: Reassemble the scrambled letters or word tiles into the original English expression.'
+    };
+
+    function getLearnPool() {
+      const src = document.getElementById('learnSource')?.value || 'unlearned';
+      const all = getAllWords();
+      const { due, neu, hard } = getSrsBuckets();
+      if (src === 'new') return neu;
+      if (src === 'hard') return hard;
+      if (src === 'due') return due;
+      if (src === 'all') return all;
+      return all.filter(w => !learnedIds.has(w.id));
+    }
+
+    function initLearn() {
+      const mode = document.getElementById('learnMode')?.value || 'match';
+      const descEl = document.getElementById('learnMethodDesc');
+      if (descEl) descEl.textContent = METHOD_DESCRIPTIONS[mode] || '';
+
+      const pool = getLearnPool();
+      learnGroups = autoGroupDeck(pool);
+      learnGroupIdx = 0;
+      learnScore = 0;
+      learnTotalItems = pool.length;
+      document.getElementById('learnStatGroups').textContent = learnGroups.length;
+      document.getElementById('learnStatWords').textContent = pool.length;
+      document.getElementById('learnStatDone').textContent = '0';
+      document.getElementById('learnSetup').classList.remove('hidden');
+      document.getElementById('learnPlay').classList.add('hidden');
+      document.getElementById('learnSummary').classList.add('hidden');
+    }
+
+    function startLearn() {
+      if (!learnGroups.length) {
+        alert('No clues in the selected filter. Choose another filter in the dropdown.');
+        return;
+      }
+      learnGroupIdx = 0;
+      learnScore = 0;
+      document.getElementById('learnSetup').classList.add('hidden');
+      document.getElementById('learnPlay').classList.remove('hidden');
+      renderLearnGroup();
+    }
+
+    function normalizeEnAnswer(str) {
+      return String(str || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[.,!?;:'"’_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function checkEnMatch(userInput, targetWord) {
+      const val = normalizeEnAnswer(userInput);
+      if (!val) return false;
+      const variants = targetWord.split('/').map(v => normalizeEnAnswer(v)).filter(Boolean);
+      return variants.some(v => v === val || v.replace(/\b(something|someone)\b/g, '').trim() === val);
+    }
+
+    function renderLearnGroup() {
+      const group = learnGroups[learnGroupIdx];
+      if (!group) { showLearnSummary(); return; }
+      const mode = document.getElementById('learnMode')?.value || 'match';
+      document.getElementById('learnProgress').textContent = `Cluster ${learnGroupIdx + 1} of ${learnGroups.length}`;
+      document.getElementById('learnScore').textContent = `Confirmed: ${learnScore}`;
+      document.getElementById('learnProgressBar').style.width = `${Math.round((learnGroupIdx / learnGroups.length) * 100)}%`;
+      document.getElementById('learnNextBtn').classList.add('hidden');
+
+      const body = document.getElementById('learnBody');
+      const label = group[0].character ? getCharName(group[0].character) : getCategoryLabel(group[0].category);
+
+      if (mode === 'match') {
+        learnSelLeft = null;
+        learnMatched = new Set();
+        const right = [...group].sort(() => Math.random() - 0.5);
+        body.innerHTML = `
+          <div class="font-typewriter text-xs text-cyan-400">Case cluster: ${escapeHtml(label)} · Pair each English term with its Russian translation</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-2" id="learnLeftCol">
+              ${group.map(w => `<button data-id="${w.id}" onclick="pickLearnLeft('${w.id}')" class="learn-left w-full text-left p-3 rounded-lg bg-[#0b0c0e] hover:bg-stone-800 border border-stone-700 font-typewriter text-sm font-bold text-amber-400 transition">${escapeHtml(w.word)}</button>`).join('')}
+            </div>
+            <div class="space-y-2" id="learnRightCol">
+              ${right.map(w => `<button data-id="${w.id}" onclick="pickLearnRight('${w.id}')" class="learn-right w-full text-left p-3 rounded-lg bg-[#0b0c0e] hover:bg-stone-800 border border-stone-700 text-sm text-stone-200 transition">${escapeHtml(w.translation)}</button>`).join('')}
+            </div>
+          </div>`;
+      } else if (mode === 'spell') {
+        body.innerHTML = `
+          <div class="font-typewriter text-xs text-cyan-400">Case cluster: ${escapeHtml(label)} · Type the exact English word or phrase</div>
+          <div class="space-y-3">
+            ${group.map((w, idx) => {
+              const primary = w.word.split('/')[0].replace(/\(.*?\)/g, '').trim();
+              return `
+              <div class="dossier-card rounded-xl p-4" data-spell-idx="${idx}">
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <div class="text-sm font-semibold text-stone-100">${escapeHtml(w.translation)}</div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="speakEnglish('${escapeHtml(primary).replace(/'/g, "\\'")}')" title="Listen to pronunciation"
+                      class="px-2 py-1 rounded bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-[11px] text-cyan-300">🔊 Audio</button>
+                    <button type="button" onclick="revealSpellLetter(${idx}, '${escapeHtml(primary).replace(/'/g, "\\'")}')"
+                      class="px-2 py-1 rounded bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-[11px] text-amber-300">Hint</button>
+                  </div>
+                </div>
+                <div class="font-typewriter text-xs text-stone-400 mb-2">${escapeHtml(w.phonetic)}</div>
+                <div class="flex gap-2">
+                  <input type="text" id="spellIn_${idx}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkSpell(${idx});}" placeholder="Type English term..." class="flex-1 bg-[#0b0c0e] border border-stone-700 focus:border-amber-500 rounded-lg px-3 py-2 text-sm font-typewriter text-amber-300 focus:outline-none" />
+                  <button onclick="checkSpell(${idx})" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs">Verify</button>
+                </div>
+                <div id="spellRes_${idx}" class="font-typewriter text-xs mt-2 hidden"></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (mode === 'cloze_type') {
+        body.innerHTML = `
+          <div class="font-typewriter text-xs text-cyan-400">Case cluster: ${escapeHtml(label)} · Restore the redacted term in the screenplay quote</div>
+          <div class="space-y-3">
+            ${group.map((w, idx) => {
+              const blanked = makeBlankedQuote(w);
+              const primary = w.word.split('/')[0].replace(/\(.*?\)/g, '').trim();
+              return `
+              <div class="dossier-card rounded-xl p-4" data-spell-idx="${idx}">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-typewriter text-[10px] uppercase text-cyan-400 font-bold">${escapeHtml(w.speaker)}</span>
+                  <button type="button" onclick="revealSpellLetter(${idx}, '${escapeHtml(primary).replace(/'/g, "\\'")}')"
+                    class="px-2 py-0.5 rounded bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-[10px] text-amber-300">Letter Hint</button>
+                </div>
+                <div class="bg-[#0b0c0e] border-l-2 border-amber-500 p-3 rounded-r text-xs sm:text-sm font-typewriter text-stone-200 italic mb-2">
+                  “${escapeHtml(blanked)}”
+                </div>
+                <div class="text-xs text-stone-400 mb-2">Meaning: <span class="text-stone-200 font-semibold">${escapeHtml(w.translation)}</span></div>
+                <div class="flex gap-2">
+                  <input type="text" id="spellIn_${idx}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkSpell(${idx});}" placeholder="Missing English word/phrase..." class="flex-1 bg-[#0b0c0e] border border-stone-700 focus:border-amber-500 rounded-lg px-3 py-2 text-sm font-typewriter text-amber-300 focus:outline-none" />
+                  <button onclick="checkSpell(${idx})" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs">Restore</button>
+                </div>
+                <div id="spellRes_${idx}" class="font-typewriter text-xs mt-2 hidden"></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (mode === 'reverse') {
+        const fullPool = getAllWords();
+        body.innerHTML = `
+          <div class="font-typewriter text-xs text-cyan-400">Case cluster: ${escapeHtml(label)} · Pick the English expression matching the Russian translation</div>
+          <div class="space-y-4">
+            ${group.map((w, idx) => {
+              const distractors = fullPool.filter(x => String(x.id) !== String(w.id)).sort(() => Math.random() - 0.5).slice(0, 3);
+              const opts = [w, ...distractors].sort(() => Math.random() - 0.5);
+              return `
+              <div class="dossier-card rounded-xl p-4" id="revCard_${idx}">
+                <div class="font-typewriter text-[10px] uppercase text-stone-500 mb-1">Russian Translation:</div>
+                <div class="text-base sm:text-lg font-bold text-stone-100 mb-1">${escapeHtml(w.translation)}</div>
+                <div class="text-xs text-stone-400 italic mb-3">${escapeHtml(w.context)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${opts.map(opt => `
+                    <button type="button" onclick="checkReverseChoice(${idx}, '${opt.id}', '${w.id}', this)"
+                      class="rev-opt-${idx} text-left p-2.5 rounded-lg bg-[#0b0c0e] hover:bg-stone-800 border border-stone-700 font-typewriter text-xs text-amber-300 font-bold transition">
+                      ${escapeHtml(opt.word)}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="revRes_${idx}" class="font-typewriter text-xs mt-2 hidden"></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (mode === 'scramble') {
+        body.innerHTML = `
+          <div class="font-typewriter text-xs text-cyan-400">Case cluster: ${escapeHtml(label)} · Unscramble the characters/tokens to decode the expression</div>
+          <div class="space-y-3">
+            ${group.map((w, idx) => {
+              const primary = w.word.split('/')[0].replace(/\(.*?\)/g, '').trim();
+              const chars = primary.split('');
+              // Shuffle characters deterministically-ish without matching original
+              let scrambled = [...chars];
+              for (let s = 0; s < 5; s++) {
+                scrambled.sort(() => Math.random() - 0.5);
+                if (scrambled.join('') !== primary) break;
+              }
+              return `
+              <div class="dossier-card rounded-xl p-4" data-spell-idx="${idx}">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-sm font-semibold text-stone-100">${escapeHtml(w.translation)}</span>
+                  <span class="font-typewriter text-[10px] text-stone-400">${escapeHtml(w.speaker)}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 my-2.5">
+                  ${scrambled.map(ch => `
+                    <button type="button" onclick="appendScrambleChar(${idx}, '${escapeHtml(ch === ' ' ? '␣' : ch).replace(/'/g, "\\'")}', this)"
+                      class="px-2.5 py-1.5 rounded bg-[#0b0c0e] hover:bg-amber-500/20 border border-stone-700 hover:border-amber-500/50 font-typewriter text-xs font-bold text-amber-300 transition">
+                      ${escapeHtml(ch === ' ' ? '␣' : ch)}
+                    </button>
+                  `).join('')}
+                  <button type="button" onclick="clearScramble(${idx})"
+                    class="px-2.5 py-1.5 rounded bg-stone-900 hover:bg-stone-800 border border-stone-700 font-typewriter text-[11px] text-stone-400">
+                    Clear
+                  </button>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="spellIn_${idx}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkSpell(${idx});}" placeholder="Decoded phrase..." class="flex-1 bg-[#0b0c0e] border border-stone-700 focus:border-amber-500 rounded-lg px-3 py-2 text-sm font-typewriter text-amber-300 focus:outline-none" />
+                  <button onclick="checkSpell(${idx})" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-typewriter font-bold text-xs">Decode</button>
+                </div>
+                <div id="spellRes_${idx}" class="font-typewriter text-xs mt-2 hidden"></div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      }
+    }
+
+    function appendScrambleChar(idx, ch, btn) {
+      const inp = document.getElementById(`spellIn_${idx}`);
+      if (!inp || inp.disabled) return;
+      inp.value += (ch === '␣' ? ' ' : ch);
+      if (btn) btn.classList.add('opacity-40');
+      inp.focus();
+    }
+
+    function clearScramble(idx) {
+      const inp = document.getElementById(`spellIn_${idx}`);
+      if (!inp || inp.disabled) return;
+      inp.value = '';
+      const card = inp.closest('[data-spell-idx]');
+      if (card) card.querySelectorAll('button').forEach(b => b.classList.remove('opacity-40'));
+      inp.focus();
+    }
+
+    function revealSpellLetter(idx, primary) {
+      const inp = document.getElementById(`spellIn_${idx}`);
+      if (!inp || inp.disabled) return;
+      const cur = inp.value;
+      let matchLen = 0;
+      while (matchLen < cur.length && matchLen < primary.length && cur[matchLen].toLowerCase() === primary[matchLen].toLowerCase()) {
+        matchLen++;
+      }
+      if (matchLen < primary.length) {
+        inp.value = primary.slice(0, matchLen + 1);
+      }
+      inp.focus();
+    }
+
+    function checkReverseChoice(idx, chosenId, targetId, btnEl) {
+      const group = learnGroups[learnGroupIdx];
+      const w = group[idx];
+      const res = document.getElementById(`revRes_${idx}`);
+      if (!res || !res.classList.contains('hidden')) return;
+
+      document.querySelectorAll(`.rev-opt-${idx}`).forEach(b => {
+        b.disabled = true;
+        if (b === btnEl) {
+          if (String(chosenId) === String(targetId)) {
+            b.classList.add('border-emerald-500', 'bg-emerald-950/50', 'text-emerald-300');
+          } else {
+            b.classList.add('border-rose-500', 'bg-rose-950/50', 'text-rose-300');
+          }
+        }
+      });
+
+      const ok = String(chosenId) === String(targetId);
+      res.classList.remove('hidden');
+      if (ok) {
+        res.className = 'font-typewriter text-xs mt-2 text-emerald-400';
+        res.textContent = `✓ Confirmed: “${w.quote}” (${w.speaker})`;
+        learnScore++;
+        learnedIds.add(w.id);
+        saveLearned();
+        bumpStreak();
+      } else {
+        res.className = 'font-typewriter text-xs mt-2 text-rose-400';
+        res.textContent = `✕ Correct term: ${w.word} — “${w.quote}”`;
+      }
+      document.getElementById('learnScore').textContent = `Confirmed: ${learnScore}`;
+
+      const done = group.every((_, i) => {
+        const r = document.getElementById(`revRes_${i}`);
+        return r && !r.classList.contains('hidden');
+      });
+      if (done) document.getElementById('learnNextBtn').classList.remove('hidden');
+    }
+
+    function pickLearnLeft(id) {
+      if (learnMatched.has(id)) return;
+      learnSelLeft = id;
+      document.querySelectorAll('.learn-left').forEach(b => {
+        b.classList.toggle('border-amber-500', b.dataset.id === id);
+        b.classList.toggle('bg-amber-500/15', b.dataset.id === id);
+      });
+    }
+
+    function pickLearnRight(id) {
+      if (!learnSelLeft || learnMatched.has(id)) return;
+      const lBtn = document.querySelector(`.learn-left[data-id="${learnSelLeft}"]`);
+      const rBtn = document.querySelector(`.learn-right[data-id="${id}"]`);
+      if (String(learnSelLeft) === String(id)) {
+        learnMatched.add(id);
+        learnScore++;
+        learnedIds.add(id);
+        saveLearned();
+        bumpStreak();
+        if (lBtn) { lBtn.classList.add('opacity-40', 'border-emerald-500/50'); lBtn.disabled = true; }
+        if (rBtn) { rBtn.classList.add('opacity-40', 'border-emerald-500/50'); rBtn.disabled = true; }
+        learnSelLeft = null;
+        document.getElementById('learnScore').textContent = `Confirmed: ${learnScore}`;
+        if (learnMatched.size === learnGroups[learnGroupIdx].length) {
+          document.getElementById('learnNextBtn').classList.remove('hidden');
+        }
+      } else {
+        if (rBtn) {
+          rBtn.classList.add('border-rose-500', 'bg-rose-950/40');
+          setTimeout(() => rBtn.classList.remove('border-rose-500', 'bg-rose-950/40'), 450);
+        }
+      }
+    }
+
+    function checkSpell(idx) {
+      const group = learnGroups[learnGroupIdx];
+      const w = group[idx];
+      const inp = document.getElementById(`spellIn_${idx}`);
+      const res = document.getElementById(`spellRes_${idx}`);
+      if (!inp || !res) return;
+      const ok = checkEnMatch(inp.value, w.word);
+      res.classList.remove('hidden');
+      if (ok) {
+        res.className = 'font-typewriter text-xs mt-2 text-emerald-400';
+        res.textContent = `✓ Confirmed: ${w.word} — “${w.quote}”`;
+        inp.disabled = true;
+        learnScore++;
+        learnedIds.add(w.id);
+        saveLearned();
+        bumpStreak();
+        speakEnglish(w.word);
+      } else {
+        res.className = 'font-typewriter text-xs mt-2 text-rose-400';
+        res.textContent = `✕ Expected: ${w.word}`;
+      }
+      document.getElementById('learnScore').textContent = `Confirmed: ${learnScore}`;
+      const done = group.every((_, i) => document.getElementById(`spellIn_${i}`)?.disabled);
+      if (done) document.getElementById('learnNextBtn').classList.remove('hidden');
+    }
+
+    function nextLearnGroup() {
+      learnGroupIdx++;
+      if (learnGroupIdx < learnGroups.length) {
+        renderLearnGroup();
+      } else {
+        showLearnSummary();
+      }
+    }
+
+    function showLearnSummary() {
+      document.getElementById('learnPlay').classList.add('hidden');
+      document.getElementById('learnSummary').classList.remove('hidden');
+      document.getElementById('learnSummaryText').textContent = `Clues confirmed in this investigation: ${learnScore} of ${learnTotalItems}.`;
+      renderDictionary();
+    }
+
+    // =========================================================================
+    // CASE STREAK (DAYS ON THE CASE)
+    // =========================================================================
+    const STREAK_KEY = 'brick_streak_v1';
+    function dayKey(ts = Date.now()) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    let streakData = safeParse(safeGet(STREAK_KEY, '{"count":0,"lastDay":""}'), { count: 0, lastDay: '' });
+    function bumpStreak() {
+      const today = dayKey();
+      const yest = dayKey(Date.now() - 86400000);
+      if (streakData.lastDay === today) { updateStreakUI(); return; }
+      streakData.count = (streakData.lastDay === yest) ? (streakData.count + 1) : 1;
+      streakData.lastDay = today;
+      safeSet(STREAK_KEY, JSON.stringify(streakData));
+      updateStreakUI();
+    }
+    function updateStreakUI() {
+      const today = dayKey();
+      const yest = dayKey(Date.now() - 86400000);
+      const active = (streakData.lastDay === today || streakData.lastDay === yest) ? streakData.count : 0;
+      const el = document.getElementById('streakCount');
+      const box = document.getElementById('streakBadge');
+      if (el) el.textContent = active;
+      if (box) box.classList.toggle('opacity-40', active === 0);
+    }
+
+    // =========================================================================
+    // SUPABASE CLOUD SYNC (OPTIONAL)
+    // =========================================================================
+    const SB_CFG_KEY = 'brick_supabase_cfg_v1';
+    let sbCfg = safeParse(safeGet(SB_CFG_KEY, 'null'), null);
+    let sbSyncTimer = null;
+
+    function openSbModal() {
+      const m = document.getElementById('supabaseModal');
+      if (!m) return;
+      if (sbCfg) {
+        document.getElementById('sbUrl').value = sbCfg.url || '';
+        document.getElementById('sbKey').value = sbCfg.key || '';
+        document.getElementById('sbTable').value = sbCfg.table || 'brick_state';
+      }
+      updateSbStatus();
+      m.classList.remove('hidden');
+    }
+    function closeSbModal() { document.getElementById('supabaseModal')?.classList.add('hidden'); }
+    function updateSbStatus(msg) {
+      const el = document.getElementById('sbStatus');
+      if (!el) return;
+      if (msg) { el.textContent = msg; return; }
+      el.textContent = sbCfg && sbCfg.url && sbCfg.key ? `Connected: ${sbCfg.url.replace(/^https?:\/\//, '')} (${sbCfg.table || 'brick_state'})` : 'Not connected';
+    }
+    function saveSbConfig(quiet) {
+      const url = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
+      const key = document.getElementById('sbKey').value.trim();
+      const table = (document.getElementById('sbTable').value.trim() || 'brick_state');
+      if (!url || !key) { alert('Enter Project URL and anon key.'); return; }
+      sbCfg = { url, key, table };
+      safeSet(SB_CFG_KEY, JSON.stringify(sbCfg));
+      updateSbStatus('Connected — syncing...');
+      sbSync(!quiet);
+    }
+    function sbDisconnect() {
+      sbCfg = null;
+      try { localStorage.removeItem(SB_CFG_KEY); } catch (_) {}
+      updateSbStatus('Disconnected');
+    }
+    function sbHeaders() {
+      return { 'apikey': sbCfg.key, 'Authorization': 'Bearer ' + sbCfg.key, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' };
+    }
+    async function sbTest() {
+      const url = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
+      const key = document.getElementById('sbKey').value.trim();
+      const table = (document.getElementById('sbTable').value.trim() || 'brick_state');
+      if (!url || !key) { updateSbStatus('Fill in URL and key'); return; }
+      updateSbStatus('Testing connection...');
+      try {
+        const res = await fetch(`${url}/rest/v1/${table}?select=id&limit=1`, { headers: { 'apikey': key, 'Authorization': 'Bearer ' + key } });
+        updateSbStatus(res.ok ? `OK (${res.status}) — table reachable` : `Error ${res.status}: ${await res.text()}`);
+      } catch (e) { updateSbStatus('Network error: ' + e.message); }
+    }
+    function collectState() {
+      return { learnedIds: [...learnedIds], customWords, customCategories, srsMap, srsStats, streakData, updatedAt: Date.now() };
+    }
+    function applyRemoteState(remote) {
+      if (!remote || typeof remote !== 'object') return false;
+      let changed = false;
+      if (Array.isArray(remote.learnedIds)) {
+        const before = learnedIds.size;
+        remote.learnedIds.forEach(id => learnedIds.add(id));
+        if (learnedIds.size !== before) changed = true;
+      }
+      if (Array.isArray(remote.customWords)) {
+        const byId = new Map(customWords.map(w => [String(w.id), w]));
+        remote.customWords.forEach(w => { if (w && w.word && !byId.has(String(w.id))) { byId.set(String(w.id), { ...w, isCustom: true }); changed = true; } });
+        customWords = [...byId.values()];
+      }
+      if (Array.isArray(remote.customCategories)) {
+        const byId = new Map(customCategories.map(c => [c.id, c]));
+        remote.customCategories.forEach(c => { if (c && c.id && !byId.has(c.id)) { byId.set(c.id, c); changed = true; } });
+        customCategories = [...byId.values()];
+      }
+      if (remote.srsMap && typeof remote.srsMap === 'object') {
+        for (const [k, v] of Object.entries(remote.srsMap)) {
+          if (!srsMap[k] || (v.last || 0) > (srsMap[k].last || 0)) { srsMap[k] = v; changed = true; }
+        }
+      }
+      if (remote.srsStats && (remote.srsStats.totalReviews || 0) > (srsStats.totalReviews || 0)) { srsStats = remote.srsStats; changed = true; }
+      if (remote.streakData && (remote.streakData.count || 0) > (streakData.count || 0)) { streakData = remote.streakData; changed = true; }
+      if (changed) {
+        safeSet(STORAGE_KEYS.LEARNED, JSON.stringify([...learnedIds]));
+        safeSet(STORAGE_KEYS.CUSTOM, JSON.stringify(customWords));
+        safeSet(STORAGE_KEYS.CATEGORIES, JSON.stringify(customCategories));
+        safeSet(STORAGE_KEYS.SRS, JSON.stringify(srsMap));
+        safeSet(STORAGE_KEYS.SRS_STATS, JSON.stringify(srsStats));
+        safeSet(STREAK_KEY, JSON.stringify(streakData));
+        renderCategoryUI(); updateCategoryButtonsCount(); updateProgressUI(); updateStreakUI();
+        renderDictionary(); renderCustomWordsList();
+      }
+      return changed;
+    }
+    async function sbSync(notify) {
+      if (!sbCfg || !sbCfg.url || !sbCfg.key) return;
+      const base = `${sbCfg.url}/rest/v1/${sbCfg.table || 'brick_state'}`;
+      try {
+        const getRes = await fetch(`${base}?id=eq.default&select=state`, { headers: { 'apikey': sbCfg.key, 'Authorization': 'Bearer ' + sbCfg.key } });
+        if (getRes.ok) {
+          const rows = await getRes.json();
+          if (rows && rows[0] && rows[0].state) applyRemoteState(rows[0].state);
+        }
+        const postRes = await fetch(base, { method: 'POST', headers: sbHeaders(), body: JSON.stringify({ id: 'default', state: collectState(), updated_at: new Date().toISOString() }) });
+        if (postRes.ok) updateSbStatus(`Synced (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`);
+        else updateSbStatus(`Write error ${postRes.status}`);
+      } catch (e) { updateSbStatus('Sync failed: ' + e.message); }
+    }
+    function sbQueueSave() {
+      if (!sbCfg || !sbCfg.url || !sbCfg.key) return;
+      clearTimeout(sbSyncTimer);
+      sbSyncTimer = setTimeout(() => sbSync(false), 1200);
+    }
+
+    // Close popover when clicking outside
+    document.addEventListener('click', event => {
+      const pop = document.getElementById('vocabPopover');
+      if (!pop.classList.contains('hidden') && !pop.contains(event.target)) {
+        closeVocabPopover();
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    (function initApp() {
+      applyTheme(safeGet(STORAGE_KEYS.THEME, 'dark'));
+      initScriptSelector();
+      renderCategoryUI();
+      updateCategoryButtonsCount();
+      updateProgressUI();
+      updateStreakUI();
+      refreshClueStats();
+      renderDictionary();
+      renderCustomWordsList();
+      if (sbCfg && sbCfg.url && sbCfg.key) sbSync(false);
+    })();
+  </script>
+
+<script>
+// ============================================================
+// SUPABASE INTEGRATION - СИНХРОНИЗАЦИЯ С БАЗОЙ ДАННЫХ
+// (library already loaded once in <head>)
+// ============================================================
+const SUPABASE_URL = 'https://ubizvxpkwbltetiluiua.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_F0rkWcvUPf6CQ2yV2sGzhg_T6L54K-B';
+
+// Инициализация клиента Supabase
+let supabaseClient = null;
+
+async function initSupabase() {
+  try {
+    if (typeof window.supabase === 'undefined') {
+      console.warn('⚠️ Supabase library not loaded yet');
+      return false;
+    }
+    
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    console.log('✅ Supabase client initialized');
+    return true;
+  } catch (error) {
+    console.error('❌ Failed to initialize Supabase:', error);
+    return false;
+  }
+}
+
+// ============================================================
+// DATABASE OPERATIONS
+// ============================================================
+const db = {
+  // Загрузка всех данных из БД
+  async loadAll() {
+    if (!supabaseClient) {
+      console.warn('⚠️ Supabase not initialized, using localStorage only');
+      return null;
+    }
+
+    try {
+      console.log('📥 Loading data from Supabase...');
+      
+      const [pagesRes, charsRes, cluesRes, progressRes, notesRes] = await Promise.all([
+        supabaseClient.from('scenario_pages').select('*').order('page_number'),
+        supabaseClient.from('characters').select('*').order('name'),
+        supabaseClient.from('clues').select(`
+          *,
+          scenario_pages(page_number, title),
+          characters(name, role)
+        `).order('clue_number'),
+        supabaseClient.from('user_progress').select('*'),
+        supabaseClient.from('field_notes').select('*').order('created_at', { ascending: false })
+      ]);
+
+      const data = {
+        pages: pagesRes.data || [],
+        characters: charsRes.data || [],
+        clues: cluesRes.data || [],
+        progress: progressRes.data || [],
+        notes: notesRes.data || []
+      };
+
+      console.log(`✅ Loaded: ${data.clues.length} clues, ${data.characters.length} characters, ${data.notes.length} notes`);
+      
+      // Сохраняем в localStorage как кэш
+      localStorage.setItem('brick_pages', JSON.stringify(data.pages));
+      localStorage.setItem('brick_characters', JSON.stringify(data.characters));
+      localStorage.setItem('brick_clues', JSON.stringify(data.clues));
+      localStorage.setItem('brick_progress', JSON.stringify(data.progress));
+      localStorage.setItem('brick_notes', JSON.stringify(data.notes));
+      
+      return data;
+    } catch (error) {
+      console.error('❌ Failed to load from Supabase:', error);
+      return null;
+    }
+  },
+
+  // Сохранение улики (создание или обновление)
+  async saveClue(clue) {
+    if (!supabaseClient) return null;
+
+    try {
+      if (clue.id) {
+        // Update
+        const { data, error } = await supabaseClient
+          .from('clues')
+          .update(clue)
+          .eq('id', clue.id)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        console.log('✅ Clue updated:', data);
+        return data;
+      } else {
+        // Insert
+        const { id, ...clueWithoutId } = clue;
+        const { data, error } = await supabaseClient
+          .from('clues')
+          .insert(clueWithoutId)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        console.log('✅ Clue created:', data);
+        return data;
+      }
+    } catch (error) {
+      console.error('❌ Failed to save clue:', error);
+      return null;
+    }
+  },
+
+  // Сохранение заметки
+  async saveFieldNote(note) {
+    if (!supabaseClient) return null;
+
+    try {
+      if (note.id) {
+        const { data, error } = await supabaseClient
+          .from('field_notes')
+          .update(note)
+          .eq('id', note.id)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        console.log('✅ Note updated:', data);
+        return data;
+      } else {
+        const { id, ...noteWithoutId } = note;
+        const { data, error } = await supabaseClient
+          .from('field_notes')
+          .insert(noteWithoutId)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        console.log('✅ Note created:', data);
+        return data;
+      }
+    } catch (error) {
+      console.error('❌ Failed to save note:', error);
+      return null;
+    }
+  },
+
+  // Сохранение прогресса SRS
+  async saveProgress(progress) {
+    if (!supabaseClient) return null;
+
+    try {
+      if (progress.id) {
+        const { data, error } = await supabaseClient
+          .from('user_progress')
+          .update(progress)
+          .eq('id', progress.id)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        return data;
+      } else {
+        const { id, ...progressWithoutId } = progress;
+        const { data, error } = await supabaseClient
+          .from('user_progress')
+          .insert(progressWithoutId)
+          .select()
+          .single();
+        
+        if (error) throw error;
+        return data;
+      }
+    } catch (error) {
+      console.error('❌ Failed to save progress:', error);
+      return null;
+    }
+  },
+
+  // Удаление записи
+  async deleteRecord(table, id) {
+    if (!supabaseClient) return false;
+
+    try {
+      const { error } = await supabaseClient
+        .from(table)
+        .delete()
+        .eq('id', id);
+      
+      if (error) throw error;
+      console.log(`✅ Deleted from ${table}:`, id);
+      return true;
+    } catch (error) {
+      console.error(`❌ Failed to delete from ${table}:`, error);
+      return false;
+    }
+  }
+};
+
+// ============================================================
+// ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+// ============================================================
+document.addEventListener('DOMContentLoaded', async () => {
+  // Ждем загрузки Supabase library
+  let retries = 0;
+  const maxRetries = 10;
+  
+  const initInterval = setInterval(async () => {
+    retries++;
+    
+    if (typeof window.supabase !== 'undefined') {
+      clearInterval(initInterval);
+      
+      const initialized = await initSupabase();
+      
+      if (initialized) {
+        // Загружаем данные из БД
+        const data = await db.loadAll();
+        
+        if (data) {
+          console.log('🎉 App initialized with database data');
+          // Здесь можно вызвать функцию обновления UI
+          // if (typeof updateUI === 'function') updateUI(data);
+        }
+      }
+    } else if (retries >= maxRetries) {
+      clearInterval(initInterval);
+      console.warn('⚠️ Supabase library failed to load after', maxRetries, 'retries');
+    }
+  }, 500);
+});
+
+// Делаем db доступным глобально
+window.db = db;
+
+// ============================================================
+// DATABASE SYNC MANAGER — uses supabaseClient (no name clash)
+// ============================================================
+class DatabaseSync {
+  constructor() {
+    this.debounceTimer = null;
+    this.DEBOUNCE_DELAY = 800;
+  }
+
+  _client() {
+    return supabaseClient;
+  }
+
+  async loadAllData() {
+    if (!this._client()) throw new Error('Supabase client not ready');
+    const [pages, characters, clues, progress, notes] = await Promise.all([
+      this.loadPages(),
+      this.loadCharacters(),
+      this.loadClues(),
+      this.loadProgress(),
+      this.loadFieldNotes()
+    ]);
+    return { pages, characters, clues, progress, notes };
+  }
+
+  async loadPages() {
+    const { data, error } = await this._client()
+      .from('scenario_pages').select('*').order('page_number');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async loadCharacters() {
+    const { data, error } = await this._client()
+      .from('characters').select('*').order('name');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async loadClues() {
+    const { data, error } = await this._client()
+      .from('clues')
+      .select(`*, scenario_pages(page_number, title), characters(name, role)`)
+      .order('clue_number');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async loadProgress() {
+    const { data, error } = await this._client()
+      .from('user_progress').select('*');
+    if (error) throw error;
+    return data || [];
+  }
+
+  async loadFieldNotes() {
+    const { data, error } = await this._client()
+      .from('field_notes').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+
+  async upsert(table, record) {
+    if (record.id) {
+      const { data, error } = await this._client()
+        .from(table).update(record).eq('id', record.id).select().single();
+      if (error) throw error;
+      return data;
+    } else {
+      const { id, ...rest } = record;
+      const { data, error } = await this._client()
+        .from(table).insert(rest).select().single();
+      if (error) throw error;
+      return data;
+    }
+  }
+
+  saveClue(clue) { return this.upsert('clues', clue); }
+  saveCharacter(ch) { return this.upsert('characters', ch); }
+  savePage(page) { return this.upsert('scenario_pages', page); }
+  saveProgress(p) { return this.upsert('user_progress', p); }
+  saveFieldNote(n) { return this.upsert('field_notes', n); }
+
+  async deleteRecord(table, id) {
+    const { error } = await this._client().from(table).delete().eq('id', id);
+    if (error) throw error;
+  }
+
+  debouncedSave(callback) {
+    clearTimeout(this.debounceTimer);
+    this.debounceTimer = setTimeout(async () => {
+      try {
+        await callback();
+        console.log('Saved to Supabase');
+      } catch (e) {
+        console.error('Save failed:', e);
+      }
+    }, this.DEBOUNCE_DELAY);
+  }
+}
+
+const dbSync = new DatabaseSync();
+window.dbSync = dbSync;
+
+// ============================================================
+// AI FILL — GEMINI VIA SUPABASE EDGE FUNCTION
+// ============================================================
+let aiFillInProgress = false;
+
+async function aiFillClue() {
+  if (aiFillInProgress) return;
+
+  const word = document.getElementById('selWordInput').value.trim();
+  const quote = document.getElementById('selQuoteInput').value.trim();
+  const speaker = document.getElementById('selSpeakerInput').value.trim();
+
+  if (!word) { alert('Сначала выделите слово в скрипте.'); return; }
+  if (!quote) { alert('Нет цитаты. Выделите слово прямо в тексте сценария.'); return; }
+
+  const btn = document.getElementById('aiFillBtn');
+  aiFillInProgress = true;
+  btn.disabled = true;
+  btn.innerHTML = '<span>⏳</span><span>Анализирую сценарий...</span>';
+
+  try {
+    const pageObj = SCREENPLAY_PAGES[currentScriptPageIdx];
+    const screenplayContext = pageObj
+      ? 'Scene: ' + pageObj.scene + '. Excerpt: ' + pageObj.text.slice(0, 600)
+      : '';
+
+    const res = await fetch(
+      SUPABASE_URL + '/functions/v1/ai-fill-clue',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        },
+        body: JSON.stringify({ word, quote, speaker, screenplayContext }),
+      }
+    );
+
+    if (!res.ok) {
+      const err = await res.json().catch(function() { return {}; });
+      throw new Error(err.error || 'HTTP ' + res.status);
+    }
+
+    const data = await res.json();
+
+    if (data.translation) document.getElementById('selTranslationInput').value = data.translation;
+    if (data.category) document.getElementById('selCategoryInput').value = data.category;
+    if (data.character) document.getElementById('selCharacterInput').value = data.character;
+    if (data.speaker) document.getElementById('selSpeakerInput').value = data.speaker;
+    if (data.context) document.getElementById('selNoteInput').value = data.context;
+
+    btn.innerHTML = '<span>✅</span><span>Поля заполнены!</span>';
+    btn.classList.remove('from-violet-600','to-cyan-600');
+    btn.classList.add('from-emerald-600','to-emerald-500');
+
+  } catch (err) {
+    console.error('AI fill error:', err);
+    btn.innerHTML = '<span>❌</span><span>Ошибка — попробуйте снова</span>';
+  } finally {
+    aiFillInProgress = false;
+    btn.disabled = false;
+    setTimeout(function() {
+      btn.innerHTML = '<span>✨</span><span>Заполнить с помощью ИИ</span>';
+      btn.classList.add('from-violet-600','to-cyan-600');
+      btn.classList.remove('from-emerald-600','to-emerald-500');
+    }, 4000);
+  }
+}
+
+// Critical: expose for inline onclick="aiFillClue()"
+window.aiFillClue = aiFillClue;
+
+</script>
+
+
+</body>
+</html>
